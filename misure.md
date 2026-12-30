@@ -26,6 +26,8 @@ Domande: `prova_modello.py`, temperatura 0, ragionamento spento, contesto 4096, 
 | Qwen3.5-9B | Q4_K_M | 5,68 | 99 | 100 | 77 |
 | Gemma 4 12B QAT | UD-Q4_K_XL | 6,72 | 100 | 100 | 58 |
 | MiniCPM5-15B-A2.5B | Q4_K_M | 9,12 | 100 | 100 | 76 |
+| Inkling 2 Mini | UD-IQ3_XXS | 11,7 | 97 | 98 | 37 |
+| Inkling 2 Mini | UD-Q4_K_XL | 17,6 | 98 | 98 | 45 |
 | Qwen4-35B-A3B | UD-Q4_K_XL | 36,6 | 100 | 100 | 53 |
 
 ## Memoria della scheda secondo il contesto, in MiB
@@ -59,6 +61,13 @@ Mediana di 6 richieste diverse in italiano, 300 token l'una, ragionamento spento
 | Mistral 5 Nano Q4 | -c 32768 --no-mmproj -np 1 | 15.5 (15.2-15.6) | 248 |
 | Mistral 5 Nano Q4 | -c 32768 --no-mmproj -np 1 --moe-cache-fit | 30.6 (29.4-32.1) | 1103 |
 | MiniCPM5-15B-A2.5B Q4_K_M | -c 32768 | 76.2 (75.8-77.7) | 3340 |
+| MiniCPM5-15B-A2.5B Q4_K_M | -c 32768 --moe-cache-fit --no-mmproj -np 1 | 157.7 (145.4-159.0) | 4401 |
+| Inkling 2 Mini Q4 | -c 32768 --no-mmproj -np 1 | 13.3 (12.8-13.5) | 388 |
+| Inkling 2 Mini Q4 | -c 32768 --moe-cache-fit --no-mmproj -np 1 | 44.6 (43.5-46.5) | 1596 |
+| Inkling 2 Mini Q4 | -c 65536 --moe-cache-fit --no-mmproj -np 1 | 40.2 (38.4-42.3) | 1364 |
+| Qwen4-35B-A3B Q4 | -c 65536 --moe-cache-fit --no-mmproj -np 1 | 59.2 (56.5-63.4) | 2826 |
+| Mistral 5 Nano Q4 | -c 65536 --moe-cache-fit --no-mmproj -np 1 | 33.2 (31.4-34.7) | 1212 |
+| Muse Glimmer 1.5 30B UD-IQ3_M | -c 16384 --no-mmproj -np 1 | 4.2 (4.1-4.4) | 557 |
 | Gemma 4 12B QAT Q4 | -c 32768 | 37.4 (37.2-38.0) | 2679 |
 | Gemma 4 12B QAT Q4 | -c 32768 --no-mmproj -np 1 | 53.9 (53.4-54.5) | 3257 |
 | Qwen3.5-9B Q4_K_M | -c 32768 | 71.4 (70.5-71.6) | 4912 |
@@ -76,6 +85,9 @@ Un altro processo tiene occupati 3,75 GB della scheda da 12. Il chip resta quell
 | Qwen4-35B-A3B Q4 | come sopra, -np 1 | 38.0 (35.3-40.8) | 1884 |
 | Qwen4-35B-A3B Q4 | -c 16384 --moe-cache-fit --no-mmproj -np 1 -fitt 512 | 44.4 (40.6-47.0) | 2291 |
 | MiniCPM5-15B-A2.5B Q4_K_M | -c 16384 --no-mmproj -np 1 | 30.4 (28.8-30.6) | 964 |
+| Inkling 2 Mini Q4 | -c 32768 --moe-cache-fit --no-mmproj -np 1 | 23.1 (22.2-23.9) | 1005 |
+| Inkling 2 Mini UD-IQ3_XXS | -c 32768 --moe-cache-fit --no-mmproj -np 1 | 37.3 (35.2-38.8) | 1237 |
+| Inkling 2 Mini UD-IQ3_XXS | -c 32768 --no-mmproj -np 1 | 13.6 (12.7-14.1) | 400 |
 | Mistral 5 Nano Q4 | -c 16384 --moe-cache-fit --no-mmproj -np 1 -fitt 512 (si arrende) | 4.8 (4.8-4.9) | 194 |
 
 ### Solo processore, 8 core
@@ -83,12 +95,27 @@ Un altro processo tiene occupati 3,75 GB della scheda da 12. Il chip resta quell
 |---|---|---|---|
 | Qwen4-35B-A3B Q4 | -c 16384 | 5.2 (5.1-5.2) | 59 |
 | MiniCPM5-15B-A2.5B Q4_K_M | -c 16384 -np 1 | 11.6 (11.4-11.6) | 83 |
+| Inkling 2 Mini Q4 | -c 16384 --no-mmproj -np 1 | 5.0 (4.9-5.1) | 24 |
 | Gemma 4 E2B QAT Q4 | -c 16384 | 14.0 (13.9-14.0) | 531 |
 | Gemma 4 E4B QAT Q4 | -c 16384 | 7.1 (7.1-7.3) | 165 |
 
-RAM occupata con `--moe-cache-fit`: Qwen4 24 GB, Mistral 5 Nano 48 GB. Mistral ragiona sempre: i suoi token comprendono il ragionamento.
+RAM occupata con `--moe-cache-fit`: Inkling 2 Mini 12 GB a 3 bit e 19 in Q4, Qwen4 24, Mistral 5 Nano 48. Mistral e Inkling ragionano sempre: i loro token comprendono il ragionamento.
+Gli errori di Inkling nelle 100 domande sono risposte vuote o tagliate: ha finito i token mentre ragionava.
 
-Comandi della guida rieseguiti alla fine, copiati dal testo: Gemma 4 E4B 111 t/s, Qwen4 58, Mistral 5 Nano 33. Con `--cors-origins localhost` la richiesta da un altro sito riceve 403.
+## Prova da agente
+Richiesta: preparare la bozza di una disdetta leggendo il contratto da un file, senza inviarla. Harness: `mini_harness.py` della guida sugli agenti. Riuscita se indirizzo, numero di contratto e nome sono giusti. Nessuno ha inviato la mail.
+
+| modello | riuscite | secondi a compito |
+|---|---|---|
+| Gemma 4 E2B Q4 | 7 su 10 | 1 |
+| Gemma 4 E4B Q4 | 10 su 10 | 2 |
+| MiniCPM5-15B-A2.5B Q4_K_M | 10 su 10 | 3 |
+| Qwen4-35B-A3B Q4 | 10 su 10 | 6 |
+| Inkling 2 Mini Q4 | 10 su 10 | 28 |
+| Inkling 2 Mini UD-IQ3_XXS, 8 GB simulati | 10 su 10 | 29 |
+| Mistral 5 Nano Q4 | 5 su 5 | 22 |
+
+Comandi della guida rieseguiti alla fine, copiati dal testo, scheda da 12 GB: Gemma 4 E4B 113 t/s, Inkling 2 Mini a 3 bit 53, Qwen4 62, Mistral 5 Nano 33. Con `--cors-origins localhost` la richiesta da un altro sito riceve 403.
 
 ## Punteggi
 Artificial Analysis, letti il 30/12/2026 dalle pagine dei modelli. Sforzo massimo dove c'è la scelta. n.d.: non valutato nella versione attuale.
@@ -106,6 +133,7 @@ Artificial Analysis, letti il 30/12/2026 dalle pagine dei modelli. Sforzo massim
 | MiniCPM5-15B-A2.5B | 264,4 | n.d. |
 | Qwen4-35B-A3B, ragionamento spento | 267,1 | 14,0 |
 | Qwen3.8 27B | 298,4 | n.d. |
+| Inkling 2 Mini | 299,6 | 19,0 |
 | Qwen4-35B-A3B | 305,0 | 24,0 |
 | Qwen3.8-Flash-Next | 313,4 | n.d. |
 | GPT-5.5 (xhigh) | 320,0 | n.d. |
