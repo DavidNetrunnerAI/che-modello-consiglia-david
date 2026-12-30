@@ -6,7 +6,7 @@ const NOMI = { intelligente: 'Il più intelligente', bilanciato: 'Il bilanciato'
 let mtSec = 0, scelto = null;
 
 /* ---- scheda video ---- */
-const semplice = s => s.toLowerCase().replace(/\((tm|r)\)/g, '').replace(/laptop gpu|mobile|\bmax-q\b/g, 'portatile').replace(/[^a-z0-9]+/g, ' ').trim();
+const semplice = s => s.toLowerCase().replace(/\((tm|r)\)/g, '').replace(/laptop gpu|mobile|\bmax-q\b/g, 'portatile').replace(/[^a-z0-9]+/g, ' ').replace(/(\d)gb\b/g, '$1 gb').replace('rtx 6000 8000', 'rtx 6000 quadro rtx 8000').trim();
 function trovaSchede(testo) {
   const t = ' ' + semplice(testo) + ' ';
   const mac = t.match(/ (m[1-5]) (pro |max |ultra )?/);
@@ -14,17 +14,16 @@ function trovaSchede(testo) {
   const portatile = t.includes(' portatile ');
   const prova = D.schede.map(x => ({ x, b: semplice(x.nome).replace(/ \d+ gb$/, '') }))
     .filter(({ x, b }) => t.includes(' ' + b.replace(' portatile', '') + ' ') && x.nome.includes('portatile') === portatile);
-  const lunga = Math.max(0, ...prova.map(p => p.b.length));
-  const migliori = prova.filter(p => p.b.length === lunga).map(p => p.x);
+  // «RTX 3060 Ti» contiene «RTX 3060»: vale il nome più lungo. Linux invece scrive «Radeon Pro VII/Radeon Instinct MI50»: restano tutte e due.
+  const migliori = prova.filter(p => !prova.some(q => q.b !== p.b && (' ' + q.b + ' ').includes(' ' + p.b + ' '))).map(p => p.x);
   const gb = t.match(/ (\d+) gb /);
-  const precise = gb ? migliori.filter(x => x.vram === +gb[1]) : [];
-  return precise.length ? precise : migliori;
+  return gb ? migliori.filter(x => x.vram === +gb[1]) : migliori;   // una versione che non ho in lista: meglio far scegliere
 }
 function riempiSchede() {
   const g = $('#gpu');
   g.append(el('option', { value: '', textContent: 'Scegli la tua' }), el('option', { value: 'cpu', textContent: 'Nessuna, o quella integrata' }));
   const gruppi = new Map();
-  for (const x of D.schede) { const k = x.fam === 'Arc' ? 'Intel Arc' : (x.marca === 'AMD' ? 'Radeon ' : 'GeForce ') + x.fam; if (!gruppi.has(k)) gruppi.set(k, []); gruppi.get(k).push(x); }
+  for (const x of D.schede) { const k = x.gruppo || x.fam === 'Arc' && 'Intel Arc' || (x.marca === 'AMD' ? 'Radeon ' : 'GeForce ') + x.fam; if (!gruppi.has(k)) gruppi.set(k, []); gruppi.get(k).push(x); }
   for (const [k, L] of [...gruppi].sort((a, b) => ordine(a[0]) - ordine(b[0]))) {
     const o = el('optgroup', { label: k });
     for (const x of L) o.append(el('option', { value: x.nome, textContent: / \d+ GB$/.test(x.nome) ? x.nome : `${x.nome} · ${x.vram} GB` }));
@@ -35,12 +34,12 @@ function riempiSchede() {
   g.append(m);
   for (const r of [8, 12, 16, 18, 24, 32, 36, 48, 64, 96, 128, 192, 256]) $('#ram').append(el('option', { value: r, textContent: r + ' GB' }));
 }
-const ordine = k => ['GeForce RTX 50', 'GeForce RTX 40', 'GeForce RTX 30', 'GeForce RTX 20', 'GeForce GTX 16', 'GeForce GTX 10', 'Radeon RX 9000', 'Radeon RX 7000', 'Radeon RX 6000', 'Intel Arc'].indexOf(k);
+const ordine = k => ['GeForce RTX 50', 'GeForce RTX 40', 'GeForce RTX 30', 'GeForce RTX 20', 'GeForce GTX 16', 'GeForce GTX 10', 'Radeon RX 9000', 'Radeon RX 7000', 'Radeon RX 6000', 'Intel Arc', 'Radeon Instinct e Pro', 'NVIDIA da server', 'NVIDIA da workstation'].indexOf(k);
 function usaSchede(L, da) {
   const a = $('#gpu-aiuto');
   if (!L.length) { a.textContent = da; return false; }
   $('#gpu').value = (L[0].marca === 'mac' ? 'mac:' : '') + L[0].nome;
-  a.textContent = L.length > 1 ? `Ho riconosciuto la scheda, ma esiste in ${L.length} versioni: ${L.map(x => x.vram + ' GB').join(' e ')}. Controlla quale hai.` : `Riconosciuta: ${L[0].nome}. Se è sbagliata, cambiala.`;
+  a.textContent = L.length > 1 ? `Dal nome può essere una di queste: ${L.map(x => (/ GB$/.test(x.nome) ? x.nome : `${x.nome} ${x.vram} GB`)).join(', ')}. Controlla quale hai.` : `Riconosciuta: ${L[0].nome}. Se è sbagliata, cambiala.`;
   return true;
 }
 function leggiBrowser() {
@@ -77,7 +76,8 @@ function leggiPC() {
   if (v === 'cpu') return { ...pc, tipo: 'cpu', nome: '' };
   if (v.startsWith('mac:')) { const m = D.mac.find(x => x.nome === v.slice(4)); return { ...pc, tipo: 'mac', nome: 'Mac ' + m.nome, banda: m.banda }; }
   const s = D.schede.find(x => x.nome === v);
-  return { ...pc, tipo: s.marca.toLowerCase(), nome: s.nome, vram: s.vram, banda: s.banda, vecchia: /GTX|RTX 20/.test(s.fam) };
+  if (s.passiva) pc.riservaVram = 0.6;                     // il monitor sta su un'altra scheda
+  return { ...pc, tipo: s.marca.toLowerCase(), nome: s.nome, vram: s.vram, banda: s.banda, strato: s.strato, passiva: s.passiva, ruby: s.ruby, vecchia: s.vecchia || /GTX|RTX 20/.test(s.fam) };
 }
 const leggiRisposte = () => ({ uso: presi('uso'), chat: presi('chat'), lavori: presi('lavori'), attesa: presi('attesa')[0], lingua: presi('lingua')[0], immagini: presi('immagini')[0], uncensored: presi('uncensored')[0] });
 
@@ -104,6 +104,16 @@ function perche(x, c, r) {
   if (e.libero) f.push('È una copia modificata da terzi: può rispondere peggio dell\'originale, e il punteggio è dell\'originale.');
   if (x.ctx < e.ctx) f.push(`Per farlo entrare ho ridotto la memoria della chat a ${x.ctx}.000 token.`);
   return f.join(' ');
+}
+/* Schede da server: quello che conviene sapere prima di comprarle o montarle. */
+function avvisiScheda(pc) {
+  const v = [];
+  if (pc.passiva) v.push(['Non ha ventole: è fatta per l\'aria forzata di un server. In un PC normale va aggiunto un convogliatore con una ventola robusta, altrimenti si surriscalda. Quasi sempre serve anche un\'altra uscita video, e nel BIOS va acceso «Above 4G Decoding». ', ['guida al montaggio', 'https://specinfo.org/blog/passive-server-gpu-cooling-mod-tesla-p40-p100-mi50-local-ai-guide.html']]);
+  if (/^Tesla (P|V)/.test(pc.nome)) v.push(['Il connettore di alimentazione sembra quello delle schede normali, ma ha i poli invertiti: serve il suo adattatore, o la bruci.']);
+  if (/MI50/.test(pc.nome) && pc.vram === 32) v.push(['Con il BIOS originale Vulkan può vedere solo 16 dei 32 GB: controlla quanti ne trova llama.cpp all\'avvio. ', ['versioni del BIOS', 'https://gist.github.com/evilJazz/14a4c82a67f2c52a6bb5f9cea02f5e13']]);
+  if (pc.ruby) v.push(['AMD non la elenca più fra le schede supportate da ROCm. Su Linux c\'è Ruby, un motore scritto apposta per questo chip, più veloce di llama.cpp nelle misure del suo autore: +20% con Mistral 5 Nano, il doppio con Qwen4, il triplo con Inkling. ', ['Ruby', 'https://github.com/G0ldd1/ruby-gfx906']]);
+  if (!v.length) return null;
+  return el('div', null, el('h4', { textContent: 'Prima di montarla' }), el('ul', null, ...v.map(([t, l]) => el('li', null, t, l ? link(l[1], l[0]) : null))));
 }
 function mostra(c, r, pc) {
   const casa = $('#esito'), ruoli = [];
@@ -132,14 +142,17 @@ function mostra(c, r, pc) {
     const b = el('button', { type: 'button', textContent: 'Copia' });
     b.onclick = async () => { try { await navigator.clipboard.writeText(cmd); } catch (e) { const g = getSelection(); g.selectAllChildren(s.querySelector('pre')); document.execCommand('copy'); } b.textContent = 'Copiato'; setTimeout(() => (b.textContent = 'Copia'), 1600); };
     s.append(el('pre', { textContent: cmd }), b, el('p', { className: 'nota', style: 'margin-top:12px', textContent: 'Serve llama.cpp: come si installa è nella guida «Il tuo primo modello locale». Poi apri http://localhost:9931.' }));
+    if (x.modo === 'cache' && (pc.tipo === 'amd' || pc.tipo === 'intel')) s.append(el('p', { className: 'nota' }, 'Se si ferma con «failed to allocate buffer for MoE cache», aggiungi in fondo --moe-cache-mib 2000. Con Vulkan, cioè quasi sempre su Windows, la scelta automatica può chiedere più memoria di quanta la scheda ne dia in una volta (', link('https://github.com/ggml-org/llama.cpp/issues/33817', 'segnalazione aperta'), ').'));
   } else s.append(el('p', null, 'Con llama.cpp qui sarebbe troppo lento. Segui le istruzioni di ', link('https://github.com/musicurgy/delta-inference-engine', 'Delta'), ' su Windows o di ', link('https://github.com/Indras-Mirror/Xolotl', 'Xolotl'), ' su Linux.'));
   const mm = misure(D, x.m.id, pc);
   if (mm.righe.length) {
     s.append(el('h4', { textContent: mm.esatte ? 'Misurato da altri sulla tua scheda' : pc.tipo === 'mac' ? 'Misurato da altri su un Mac' : 'Misurato da altri su schede simili' }));
     const t = el('table');
     for (const y of mm.righe) t.append(el('tr', null, el('td', { textContent: num(y.tps) + ' t/s' }), el('td', null, `${y.scheda}, ${y.motore}`, y.nota ? ` (${y.nota})` : ''), el('td', null, link(y.link, 'fonte'))));
-    s.append(t, el('p', { className: 'nota', style: 'margin-top:10px', textContent: 'File e testi diversi dai tuoi. Strata, Basalt e gli altri motori dedicati corrono più di llama.cpp, che resta il più semplice da installare.' }));
+    s.append(t, el('p', { className: 'nota', style: 'margin-top:10px', textContent: 'File e testi diversi dai tuoi. Strata, Ruby, Radiance e gli altri motori dedicati corrono più di llama.cpp, che resta il più semplice da installare.' }));
   }
+  const av = avvisiScheda(pc);
+  if (av) s.append(av);
   if (x.m.lic === 'Mistral 5') s.append(el('p', { className: 'nota', textContent: 'Licenza Mistral: uso libero, salvo per chi vende accesso al modello o fattura oltre un miliardo di dollari.' }));
   casa.replaceChildren(el('h2', { textContent: ruoli.length === 3 ? 'I miei tre' : ruoli.length === 2 ? 'I miei due' : 'Ne resta uno' }), barra, s);
 }

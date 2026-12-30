@@ -1,7 +1,7 @@
-// Controllo della stima. node prova_motore.js — «noi» = dati su cui è tarata, «altri» = PC mai visti, llama.cpp senza bozze.
+// Controllo della stima. node prova_motore.js — «noi» = nostre misure e «server» = MI50 e V100 di altri: su questi è tarata; «altri» = PC mai visti, llama.cpp senza bozze.
 const fs = require('fs'), M = require('./motore.js'), D = JSON.parse(fs.readFileSync(__dirname + '/dati.json'));
 const S = Object.fromEntries(D.schede.map(x => [x.nome, x])), mod = id => D.modelli.find(m => m.id === id);
-const pc = (scheda, ram, bandaRam, extra) => { const s = S[scheda]; return { tipo: s ? s.marca.toLowerCase() : 'cpu', nome: scheda, vram: s && s.vram, banda: s && s.banda, ram, bandaRam, riservaRam: 4, riservaVram: 2.1, disco: 2000, ...extra }; };
+const pc = (scheda, ram, bandaRam, extra) => { const s = S[scheda]; return { tipo: s ? s.marca.toLowerCase() : 'cpu', nome: scheda, vram: s && s.vram, banda: s && s.banda, strato: s && s.strato, vecchia: s && s.vecchia, ram, bandaRam, riservaRam: 4, riservaVram: s && s.passiva ? 0.6 : 2.1, disco: 2000, ...extra }; };
 const mac = (ram, banda) => ({ tipo: 'mac', ram, banda, riservaRam: 4, riservaVram: 0, disco: 2000 });
 const noi = pc('RTX 4070 SUPER', 94, 25), otto = pc('RTX 4070 SUPER', 94, 25, { vram: 8.25 }), cpu = { ...pc('', 94, 25), tipo: 'cpu' };
 const righe = [
@@ -15,9 +15,11 @@ const righe = [
   ['altri', 'muse', 0, pc('RTX 4090', 128, 70), 16, 53.4], ['altri', 'muse', 1, pc('RTX 4060 Ti 16 GB', 64, 45), 16, 25.4],
   ['altri', 'mistral', 0, pc('RTX 3090', 64, 50), 32, 37.2, 'strati'], ['altri', 'mistral', 0, pc('RTX 4070', 64, 65), 32, 19, 'cache'],
   ['altri', 'qwen4', 1, mac(24, 273), 16, 50.6], ['altri', 'qwen4', 0, mac(128, 614), 32, 72], ['altri', 'muse', 0, mac(128, 614), 16, 28.4], ['altri', 'muse', 0, mac(64, 307), 16, 18.2],
+  ['server', 'qwen4', 0, pc('Instinct MI50 32 GB', 64, 40), 16, 67], ['server', 'muse', 0, pc('Instinct MI50 32 GB', 64, 40), 16, 24.5], ['server', 'inkling', 0, pc('Instinct MI50 32 GB', 64, 40), 16, 42], ['server', 'qwen4', 0, pc('Tesla V100 32 GB', 32, 40), 16, 75],
+  ['altri', 'qwen4', 0, pc('Radeon Pro W7900', 64, 60), 16, 53.8], ['altri', 'mini', 0, pc('Radeon Pro W7900', 64, 60), 16, 125], ['altri', 'qwen4', 0, pc('Radeon AI PRO R9700', 64, 60), 16, 57], ['altri', 'mistral', 0, pc('RTX PRO 6000', 128, 60), 16, 109.5],
   ['altri', 'mistral', 0, mac(128, 400), 32, 28], ['altri', 'mistral', 0, mac(128, 546), 32, 41.1],
 ];
-const err = { noi: [], altri: [] };
+const err = { noi: [], server: [], altri: [] };
 for (const [chi, id, i, p, ctx, vero, modo] of righe) {
   const s = modo ? M.modiPossibili(mod(id), mod(id).file[i], p, ctx, false).find(x => x.modo === modo) : M.stima(mod(id), mod(id).file[i], p, ctx, false), r = s ? s.tps / vero : NaN;
   err[chi].push(r);

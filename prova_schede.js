@@ -19,7 +19,16 @@ const casi = [
   ['ANGLE (Intel, Intel(R) Arc(TM) B580 Graphics (0xE20B) Direct3D11, D3D11)', 'Arc B580'],
   ['ANGLE (Intel, Intel(R) UHD Graphics 770 (0x4680) Direct3D11, D3D11)', ''],
   ['Apple M4 Pro', 'M4 Pro'], ['ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)', 'M2'], ['Apple GPU', ''],
-  ['NVIDIA GeForce GTX 1060 6GB', 'GTX 1060 6 GB'], ['NVIDIA GeForce GTX 1660 SUPER', 'GTX 1660 SUPER'], ['NVIDIA Tesla T4', ''],
+  ['NVIDIA GeForce GTX 1060 6GB', 'GTX 1060 6 GB'], ['NVIDIA GeForce GTX 1660 SUPER', 'GTX 1660 SUPER'], ['NVIDIA Tesla T4', 'Tesla T4'], ['NVIDIA GeForce GTX 1060 3GB', ''],
+  // da pci.ids, come li scrive lspci
+  ['Advanced Micro Devices, Inc. [AMD/ATI] Vega 20 [Radeon Pro VII/Radeon Instinct MI50] (rev 01)', 'Instinct MI50 16 GB,Instinct MI50 32 GB,Radeon Pro VII'],
+  ['Advanced Micro Devices, Inc. [AMD/ATI] Vega 20 [Radeon VII]', 'Radeon VII'], ['Advanced Micro Devices, Inc. [AMD/ATI] Vega 10 [Instinct MI25/MI25x2/V340/V320]', 'Instinct MI25'],
+  ['Advanced Micro Devices, Inc. [AMD/ATI] Arcturus GL-XL [Instinct MI100] (rev 01)', 'Instinct MI100'], ['Advanced Micro Devices, Inc. [AMD/ATI] Navi 21 [Radeon Pro V620]', 'Radeon Pro V620'],
+  ['Advanced Micro Devices, Inc. [AMD/ATI] Navi 31 [Radeon Pro W7800 48GB]', ''], ['Advanced Micro Devices, Inc. [AMD/ATI] Navi 48 [Radeon AI PRO R9700]', 'Radeon AI PRO R9700'],
+  ['NVIDIA Corporation GP102GL [Tesla P40] (rev a1)', 'Tesla P40'], ['NVIDIA Corporation GV100GL [Tesla V100 SXM2 32GB]', 'Tesla V100 32 GB'], ['NVIDIA Corporation GP100GL [Tesla P100 PCIe 12GB]', ''],
+  ['NVIDIA Corporation TU102GL [Quadro RTX 6000/8000]', 'Quadro RTX 6000,Quadro RTX 8000'], ['NVIDIA Corporation GA102GL [RTX A6000]', 'RTX A6000'], ['NVIDIA Corporation GA104GLM [RTX A4000 Mobile]', ''],
+  ['NVIDIA Corporation AD104GL [L4]', 'L4'], ['NVIDIA Corporation GA100 [A100 PCIe 40GB]', 'A100 40 GB'], ['NVIDIA Corporation AD102GL [RTX 6000 Ada Generation]', 'RTX 6000 Ada'],
+  ['NVIDIA Corporation GB202GL [RTX PRO 6000 Blackwell Workstation Edition]', 'RTX PRO 6000'], ['AMD Radeon Instinct MI50', 'Instinct MI50 16 GB,Instinct MI50 32 GB'],
 ];
 let male = 0;
 for (const [t, atteso] of casi) { const v = trova(t).map(x => x.nome).join(','); if (v !== atteso) { male++; console.log('NO', t, '→', v || '(niente)', '| atteso', atteso); } }

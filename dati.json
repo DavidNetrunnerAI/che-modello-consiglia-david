@@ -129,6 +129,7 @@
    "lic": "Apache 2.0",
    "cpu": 0.6,
    "ragiona": true,
+   "lento": 3,
    "file": [
     {
      "repo": "unsloth/Inkling-2-Mini-GGUF",
@@ -968,6 +969,335 @@
    "fam": "Arc",
    "vram": 12.0,
    "banda": 456
+  },
+  {
+   "nome": "Instinct MI25",
+   "marca": "AMD",
+   "fam": "Radeon Instinct e Pro",
+   "gruppo": "Radeon Instinct e Pro",
+   "vram": 16.0,
+   "banda": 436,
+   "passiva": true
+  },
+  {
+   "nome": "Instinct MI50 16 GB",
+   "marca": "AMD",
+   "fam": "Radeon Instinct e Pro",
+   "gruppo": "Radeon Instinct e Pro",
+   "vram": 16.0,
+   "banda": 1020,
+   "passiva": true,
+   "ruby": true
+  },
+  {
+   "nome": "Instinct MI50 32 GB",
+   "marca": "AMD",
+   "fam": "Radeon Instinct e Pro",
+   "gruppo": "Radeon Instinct e Pro",
+   "vram": 32.0,
+   "banda": 1020,
+   "passiva": true,
+   "ruby": true
+  },
+  {
+   "nome": "Instinct MI60",
+   "marca": "AMD",
+   "fam": "Radeon Instinct e Pro",
+   "gruppo": "Radeon Instinct e Pro",
+   "vram": 32.0,
+   "banda": 1020,
+   "passiva": true,
+   "ruby": true
+  },
+  {
+   "nome": "Instinct MI100",
+   "marca": "AMD",
+   "fam": "Radeon Instinct e Pro",
+   "gruppo": "Radeon Instinct e Pro",
+   "vram": 32.0,
+   "banda": 1230,
+   "passiva": true
+  },
+  {
+   "nome": "Instinct MI210",
+   "marca": "AMD",
+   "fam": "Radeon Instinct e Pro",
+   "gruppo": "Radeon Instinct e Pro",
+   "vram": 64.0,
+   "banda": 1640,
+   "passiva": true
+  },
+  {
+   "nome": "Radeon VII",
+   "marca": "AMD",
+   "fam": "Radeon Instinct e Pro",
+   "gruppo": "Radeon Instinct e Pro",
+   "vram": 16.0,
+   "banda": 1020,
+   "ruby": true
+  },
+  {
+   "nome": "Radeon Pro VII",
+   "marca": "AMD",
+   "fam": "Radeon Instinct e Pro",
+   "gruppo": "Radeon Instinct e Pro",
+   "vram": 16.0,
+   "banda": 1020,
+   "ruby": true
+  },
+  {
+   "nome": "Radeon Pro V620",
+   "marca": "AMD",
+   "fam": "Radeon Instinct e Pro",
+   "gruppo": "Radeon Instinct e Pro",
+   "vram": 32.0,
+   "banda": 512,
+   "passiva": true
+  },
+  {
+   "nome": "Radeon Pro W6800",
+   "marca": "AMD",
+   "fam": "Radeon Instinct e Pro",
+   "gruppo": "Radeon Instinct e Pro",
+   "vram": 32.0,
+   "banda": 512
+  },
+  {
+   "nome": "Radeon Pro W7800",
+   "marca": "AMD",
+   "fam": "Radeon Instinct e Pro",
+   "gruppo": "Radeon Instinct e Pro",
+   "vram": 32.0,
+   "banda": 576
+  },
+  {
+   "nome": "Radeon Pro W7900",
+   "marca": "AMD",
+   "fam": "Radeon Instinct e Pro",
+   "gruppo": "Radeon Instinct e Pro",
+   "vram": 48.0,
+   "banda": 864
+  },
+  {
+   "nome": "Radeon AI PRO R9700",
+   "marca": "AMD",
+   "fam": "Radeon Instinct e Pro",
+   "gruppo": "Radeon Instinct e Pro",
+   "vram": 32.0,
+   "banda": 645
+  },
+  {
+   "nome": "Tesla P40",
+   "marca": "NVIDIA",
+   "fam": "NVIDIA da server",
+   "gruppo": "NVIDIA da server",
+   "vram": 24.0,
+   "banda": 347,
+   "passiva": true,
+   "vecchia": true,
+   "strato": 0.3
+  },
+  {
+   "nome": "Tesla P100",
+   "marca": "NVIDIA",
+   "fam": "NVIDIA da server",
+   "gruppo": "NVIDIA da server",
+   "vram": 16.0,
+   "banda": 732,
+   "passiva": true,
+   "vecchia": true,
+   "strato": 0.3
+  },
+  {
+   "nome": "Tesla V100 16 GB",
+   "marca": "NVIDIA",
+   "fam": "NVIDIA da server",
+   "gruppo": "NVIDIA da server",
+   "vram": 16.0,
+   "banda": 897,
+   "passiva": true,
+   "vecchia": true,
+   "strato": 0.2
+  },
+  {
+   "nome": "Tesla V100 32 GB",
+   "marca": "NVIDIA",
+   "fam": "NVIDIA da server",
+   "gruppo": "NVIDIA da server",
+   "vram": 32.0,
+   "banda": 897,
+   "passiva": true,
+   "vecchia": true,
+   "strato": 0.2
+  },
+  {
+   "nome": "Tesla T4",
+   "marca": "NVIDIA",
+   "fam": "NVIDIA da server",
+   "gruppo": "NVIDIA da server",
+   "vram": 16.0,
+   "banda": 320,
+   "passiva": true,
+   "vecchia": true
+  },
+  {
+   "nome": "L4",
+   "marca": "NVIDIA",
+   "fam": "NVIDIA da server",
+   "gruppo": "NVIDIA da server",
+   "vram": 24.0,
+   "banda": 300,
+   "passiva": true
+  },
+  {
+   "nome": "A10",
+   "marca": "NVIDIA",
+   "fam": "NVIDIA da server",
+   "gruppo": "NVIDIA da server",
+   "vram": 24.0,
+   "banda": 600,
+   "passiva": true
+  },
+  {
+   "nome": "A40",
+   "marca": "NVIDIA",
+   "fam": "NVIDIA da server",
+   "gruppo": "NVIDIA da server",
+   "vram": 48.0,
+   "banda": 696,
+   "passiva": true
+  },
+  {
+   "nome": "A100 40 GB",
+   "marca": "NVIDIA",
+   "fam": "NVIDIA da server",
+   "gruppo": "NVIDIA da server",
+   "vram": 40.0,
+   "banda": 1560,
+   "passiva": true
+  },
+  {
+   "nome": "A100 80 GB",
+   "marca": "NVIDIA",
+   "fam": "NVIDIA da server",
+   "gruppo": "NVIDIA da server",
+   "vram": 80.0,
+   "banda": 1940,
+   "passiva": true
+  },
+  {
+   "nome": "Quadro RTX 6000",
+   "marca": "NVIDIA",
+   "fam": "NVIDIA da workstation",
+   "gruppo": "NVIDIA da workstation",
+   "vram": 24.0,
+   "banda": 672,
+   "vecchia": true
+  },
+  {
+   "nome": "Quadro RTX 8000",
+   "marca": "NVIDIA",
+   "fam": "NVIDIA da workstation",
+   "gruppo": "NVIDIA da workstation",
+   "vram": 48.0,
+   "banda": 672,
+   "vecchia": true
+  },
+  {
+   "nome": "RTX A4000",
+   "marca": "NVIDIA",
+   "fam": "NVIDIA da workstation",
+   "gruppo": "NVIDIA da workstation",
+   "vram": 16.0,
+   "banda": 448
+  },
+  {
+   "nome": "RTX A5000",
+   "marca": "NVIDIA",
+   "fam": "NVIDIA da workstation",
+   "gruppo": "NVIDIA da workstation",
+   "vram": 24.0,
+   "banda": 768
+  },
+  {
+   "nome": "RTX A6000",
+   "marca": "NVIDIA",
+   "fam": "NVIDIA da workstation",
+   "gruppo": "NVIDIA da workstation",
+   "vram": 48.0,
+   "banda": 768
+  },
+  {
+   "nome": "RTX 4000 Ada",
+   "marca": "NVIDIA",
+   "fam": "NVIDIA da workstation",
+   "gruppo": "NVIDIA da workstation",
+   "vram": 20.0,
+   "banda": 360
+  },
+  {
+   "nome": "RTX 5000 Ada",
+   "marca": "NVIDIA",
+   "fam": "NVIDIA da workstation",
+   "gruppo": "NVIDIA da workstation",
+   "vram": 32.0,
+   "banda": 576
+  },
+  {
+   "nome": "RTX 6000 Ada",
+   "marca": "NVIDIA",
+   "fam": "NVIDIA da workstation",
+   "gruppo": "NVIDIA da workstation",
+   "vram": 48.0,
+   "banda": 960
+  },
+  {
+   "nome": "RTX PRO 4000",
+   "marca": "NVIDIA",
+   "fam": "NVIDIA da workstation",
+   "gruppo": "NVIDIA da workstation",
+   "vram": 24.0,
+   "banda": 672
+  },
+  {
+   "nome": "RTX PRO 4500",
+   "marca": "NVIDIA",
+   "fam": "NVIDIA da workstation",
+   "gruppo": "NVIDIA da workstation",
+   "vram": 32.0,
+   "banda": 896
+  },
+  {
+   "nome": "RTX PRO 5000",
+   "marca": "NVIDIA",
+   "fam": "NVIDIA da workstation",
+   "gruppo": "NVIDIA da workstation",
+   "vram": 48.0,
+   "banda": 1340
+  },
+  {
+   "nome": "RTX PRO 6000",
+   "marca": "NVIDIA",
+   "fam": "NVIDIA da workstation",
+   "gruppo": "NVIDIA da workstation",
+   "vram": 96.0,
+   "banda": 1790
+  },
+  {
+   "nome": "Arc Pro B50",
+   "marca": "Intel",
+   "fam": "Intel Arc",
+   "gruppo": "Intel Arc",
+   "vram": 16.0,
+   "banda": 224
+  },
+  {
+   "nome": "Arc Pro B60",
+   "marca": "Intel",
+   "fam": "Intel Arc",
+   "gruppo": "Intel Arc",
+   "vram": 24.0,
+   "banda": 456
   }
  ],
  "mac": [
@@ -1788,6 +2118,314 @@
    "marca": "nvidia",
    "vram": 24.0,
    "banda": 936
+  },
+  {
+   "m": "qwen4",
+   "scheda": "Instinct MI50 32 GB",
+   "tps": 139,
+   "motore": "Ruby",
+   "link": "https://github.com/G0ldd1/ruby-gfx906",
+   "nota": "a 150 W; 257 con le bozze",
+   "marca": "amd",
+   "vram": 32.0,
+   "banda": 1020
+  },
+  {
+   "m": "qwen4",
+   "scheda": "Instinct MI50 32 GB",
+   "tps": 67,
+   "motore": "llama.cpp",
+   "link": "https://github.com/G0ldd1/ruby-gfx906",
+   "nota": "a 190 W",
+   "marca": "amd",
+   "vram": 32.0,
+   "banda": 1020
+  },
+  {
+   "m": "qwen4",
+   "scheda": "Instinct MI50 32 GB",
+   "tps": 90,
+   "motore": "Strata modificato",
+   "link": "https://llamaperf.com/report/2aa35fc2-20ab-40d0-b985-a03483faaaf7",
+   "nota": "file a 6 bit",
+   "marca": "amd",
+   "vram": 32.0,
+   "banda": 1020
+  },
+  {
+   "m": "mistral",
+   "scheda": "Instinct MI50 32 GB",
+   "tps": 66,
+   "motore": "Ruby",
+   "link": "https://github.com/G0ldd1/ruby-gfx906",
+   "nota": "file a 2 bit",
+   "marca": "amd",
+   "vram": 32.0,
+   "banda": 1020
+  },
+  {
+   "m": "mistral",
+   "scheda": "Instinct MI50 32 GB",
+   "tps": 55,
+   "motore": "llama.cpp",
+   "link": "https://github.com/G0ldd1/ruby-gfx906",
+   "nota": "file a 2 bit",
+   "marca": "amd",
+   "vram": 32.0,
+   "banda": 1020
+  },
+  {
+   "m": "muse",
+   "scheda": "Instinct MI50 32 GB",
+   "tps": 32,
+   "motore": "Ruby",
+   "link": "https://github.com/G0ldd1/ruby-gfx906",
+   "nota": "59 con le bozze",
+   "marca": "amd",
+   "vram": 32.0,
+   "banda": 1020
+  },
+  {
+   "m": "muse",
+   "scheda": "Instinct MI50 32 GB",
+   "tps": 29,
+   "motore": "motore su misura",
+   "link": "https://github.com/remiehneppo/muse-glimmer-1.5-gfx906",
+   "nota": "senza bozze",
+   "marca": "amd",
+   "vram": 32.0,
+   "banda": 1020
+  },
+  {
+   "m": "inkling",
+   "scheda": "Instinct MI50 32 GB",
+   "tps": 92,
+   "motore": "Ruby",
+   "link": "https://github.com/G0ldd1/ruby-gfx906",
+   "nota": "",
+   "marca": "amd",
+   "vram": 32.0,
+   "banda": 1020
+  },
+  {
+   "m": "inkling",
+   "scheda": "Instinct MI50 32 GB",
+   "tps": 28,
+   "motore": "llama.cpp",
+   "link": "https://github.com/G0ldd1/ruby-gfx906/tree/main/models/inkling-2-mini",
+   "nota": "a 190 W",
+   "marca": "amd",
+   "vram": 32.0,
+   "banda": 1020
+  },
+  {
+   "m": "inkling",
+   "scheda": "Radeon Pro V620",
+   "tps": 56,
+   "motore": "vLLM",
+   "link": "https://llamaperf.com/report/81901eb9-d3e4-450c-9269-5938707e659c",
+   "nota": "",
+   "marca": "amd",
+   "vram": 32.0,
+   "banda": 512
+  },
+  {
+   "m": "qwen4",
+   "scheda": "Radeon Pro W7900",
+   "tps": 54,
+   "motore": "llama.cpp",
+   "link": "https://radeon-arena.com/zh/blog/model-qwen4-35b-a3b",
+   "nota": "",
+   "marca": "amd",
+   "vram": 48.0,
+   "banda": 864
+  },
+  {
+   "m": "qwen4",
+   "scheda": "Radeon Pro W7900",
+   "tps": 99,
+   "motore": "Radiance",
+   "link": "https://radeon-arena.com/zh/blog/model-qwen4-35b-a3b",
+   "nota": "senza bozze",
+   "marca": "amd",
+   "vram": 48.0,
+   "banda": 864
+  },
+  {
+   "m": "mini",
+   "scheda": "Radeon Pro W7900",
+   "tps": 125,
+   "motore": "llama.cpp",
+   "link": "https://radeon-arena.com/blog/engine-llama-cpp/",
+   "nota": "",
+   "marca": "amd",
+   "vram": 48.0,
+   "banda": 864
+  },
+  {
+   "m": "qwen4",
+   "scheda": "Radeon AI PRO R9700",
+   "tps": 57,
+   "motore": "llama.cpp",
+   "link": "https://radeon-arena.com/zh/blog/model-qwen4-35b-a3b",
+   "nota": "",
+   "marca": "amd",
+   "vram": 32.0,
+   "banda": 645
+  },
+  {
+   "m": "qwen4",
+   "scheda": "Radeon AI PRO R9700",
+   "tps": 188,
+   "motore": "Radiance",
+   "link": "https://llamaperf.com/report/1a40602c-ac30-4d04-ad76-b4b6269032ae",
+   "nota": "con le bozze",
+   "marca": "amd",
+   "vram": 32.0,
+   "banda": 645
+  },
+  {
+   "m": "muse",
+   "scheda": "Radeon AI PRO R9700",
+   "tps": 55,
+   "motore": "Radiance",
+   "link": "https://llamaperf.com/report/5df88013-1e72-4e38-bcc5-5923a4c17b37",
+   "nota": "",
+   "marca": "amd",
+   "vram": 32.0,
+   "banda": 645
+  },
+  {
+   "m": "mistral",
+   "scheda": "Radeon AI PRO R9700",
+   "tps": 130,
+   "motore": "Radiance",
+   "link": "https://llamaperf.com/report/9fc65829-e502-4970-8ad6-7a37355de496",
+   "nota": "",
+   "marca": "amd",
+   "vram": 32.0,
+   "banda": 645
+  },
+  {
+   "m": "qwen4",
+   "scheda": "Tesla P40",
+   "tps": 42,
+   "motore": "Strata",
+   "link": "https://llamaperf.com/report/cdf6f990-1744-472f-ba3c-020bb4abd2e5",
+   "nota": "chat da 260.000 token",
+   "marca": "nvidia",
+   "vram": 24.0,
+   "banda": 347
+  },
+  {
+   "m": "qwen4",
+   "scheda": "Tesla P100",
+   "tps": 23,
+   "motore": "llama.cpp",
+   "link": "https://github.com/doteyeso-ops/qwen4-p100",
+   "nota": "senza cache degli esperti",
+   "marca": "nvidia",
+   "vram": 16.0,
+   "banda": 732
+  },
+  {
+   "m": "qwen4",
+   "scheda": "Tesla P100",
+   "tps": 100,
+   "motore": "Strata modificato",
+   "link": "https://llamaperf.com/report/3659be41-7b8a-4407-a00c-ec1c8a5ce1fe",
+   "nota": "",
+   "marca": "nvidia",
+   "vram": 16.0,
+   "banda": 732
+  },
+  {
+   "m": "mistral",
+   "scheda": "Tesla P100",
+   "tps": 66,
+   "motore": "Strata modificato",
+   "link": "https://github.com/apple-t3a/strata-nano-p100",
+   "nota": "",
+   "marca": "nvidia",
+   "vram": 16.0,
+   "banda": 732
+  },
+  {
+   "m": "qwen4",
+   "scheda": "Tesla V100 16 GB",
+   "tps": 78,
+   "motore": "Strata",
+   "link": "https://github.com/Niko1221/Strata/pull/7774",
+   "nota": "",
+   "marca": "nvidia",
+   "vram": 16.0,
+   "banda": 897
+  },
+  {
+   "m": "qwen4",
+   "scheda": "Tesla V100 32 GB",
+   "tps": 75,
+   "motore": "llama.cpp",
+   "link": "https://www.reddit.com/r/LocalLLaMA/comments/1ycnndz/qwen435ba3b_4bit_needs_only_34_gb_of_vram_34_toks/",
+   "nota": "senza bozze",
+   "marca": "nvidia",
+   "vram": 32.0,
+   "banda": 897
+  },
+  {
+   "m": "qwen4",
+   "scheda": "Tesla V100 32 GB",
+   "tps": 204,
+   "motore": "volta-revival",
+   "link": "https://github.com/ddominet/volta-revival-35B",
+   "nota": "con le bozze",
+   "marca": "nvidia",
+   "vram": 32.0,
+   "banda": 897
+  },
+  {
+   "m": "muse",
+   "scheda": "Tesla V100 16 GB",
+   "tps": 36,
+   "motore": "VoltaXceed",
+   "link": "https://github.com/wjsghk7664/VoltaXceed-Dense",
+   "nota": "file a 4 bit, senza bozze",
+   "marca": "nvidia",
+   "vram": 16.0,
+   "banda": 897
+  },
+  {
+   "m": "muse",
+   "scheda": "L4",
+   "tps": 16,
+   "motore": "motore su misura",
+   "link": "https://github.com/vblearnstowritecode/muse-glimmer-gpu",
+   "nota": "senza bozze",
+   "marca": "nvidia",
+   "vram": 24.0,
+   "banda": 300
+  },
+  {
+   "m": "mistral",
+   "scheda": "RTX A6000",
+   "tps": 132,
+   "motore": "chonk.cpp",
+   "link": "https://github.com/V3sr/chonk.cpp",
+   "nota": "con le bozze",
+   "marca": "nvidia",
+   "vram": 48.0,
+   "banda": 768
+  },
+  {
+   "m": "mistral",
+   "scheda": "RTX PRO 6000",
+   "tps": 110,
+   "motore": "llama.cpp",
+   "link": "https://github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks",
+   "nota": "senza bozze",
+   "marca": "nvidia",
+   "vram": 96.0,
+   "banda": 1790
   },
   {
    "m": "qwen4",

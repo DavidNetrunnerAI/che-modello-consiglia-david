@@ -1,25 +1,26 @@
 #!/usr/bin/env python3
 """genera_dati.py: scrive dati.json per il tool. Qui stanno tutti i numeri scelti a mano, con la loro origine.
-Le parti dei file vengono da fonti/parti.json (leggi_file.py), le schede da fonti/schede.json (pacchetto dbgpu), le RTX 50 da fonti/basalt.json."""
+Le parti dei file vengono da fonti/parti.json (leggi_file.py), le schede da fonti/schede.json e schede_server.json (pacchetto dbgpu), le RTX 50 da fonti/basalt.json."""
 import json
 import pathlib
 
 QUI = pathlib.Path(__file__).resolve().parent
 F = QUI / "fonti"
 parti = json.loads((F / "parti.json").read_text())
-schede = json.loads((F / "schede.json").read_text())
+schede = json.loads((F / "schede.json").read_text()) + json.loads((F / "schede_server.json").read_text())
 
 # pi, ii: Progress Index v1 e Intelligence Index, artificialanalysis.ai, 30/12/2026, sforzo massimo.
 # agente: Terminal Bench 4.1; codice: FrontierCode-AA 2.0, dalle stesse pagine. I Gemma piccoli e MiniCPM fanno zero o quasi.
 # strumenti: una disdetta da preparare leggendo un contratto (misure.md), quota riuscita. italiano: penalita' in punti, a orecchio sulle nostre prove.
 # cpu: resa sul processore (1 = come dice la banda della RAM), dalle nostre misure.
+# lento: quante volte pesa di piu' il tempo fisso per strato su Radeon e vecchie NVIDIA.
 # ragiona: non si puo' spegnere il ragionamento.
 # kv: MiB di scheda ogni 1.000 token di contesto. conc: quanto si concentrano le richieste (1 = Qwen4), tarato sulle nostre misure.
 MODELLI = [
     {'id': 'e2b', 'nome': 'Gemma 4 E2B', 'pi': 166, 'ii': None, 'agente': 0, 'codice': 0, 'strumenti': 0.7, 'italiano': 10, 'strati': 35, 'kv0': 0, 'kv': 7, 'vista': 1.0, 'lic': 'Apache 2.0'},
     {'id': 'e4b', 'nome': 'Gemma 4 E4B', 'pi': 188, 'ii': None, 'agente': 0, 'codice': 0, 'strumenti': 1, 'italiano': 0, 'strati': 42, 'kv0': 0, 'kv': 17, 'vista': 1.0, 'lic': 'Apache 2.0'},
     {'id': 'mini', 'nome': 'MiniCPM5-15B-A2.5B', 'pi': 264, 'ii': None, 'agente': 0, 'codice': 2.8, 'strumenti': 1, 'italiano': 90, 'strati': 28, 'kv0': 0, 'kv': 27.3, 'conc': 1, 'vista': 0, 'lic': 'Apache 2.0'},
-    {'id': 'inkling', 'nome': 'Inkling 2 Mini', 'pi': 300, 'ii': 19, 'agente': 5.6, 'codice': 15.1, 'strumenti': 1, 'italiano': 0, 'strati': 24, 'kv0': 1123, 'kv': 21.5, 'conc': 0.67, 'vista': 0.64, 'lic': 'Apache 2.0', 'cpu': 0.6, 'ragiona': True},
+    {'id': 'inkling', 'nome': 'Inkling 2 Mini', 'pi': 300, 'ii': 19, 'agente': 5.6, 'codice': 15.1, 'strumenti': 1, 'italiano': 0, 'strati': 24, 'kv0': 1123, 'kv': 21.5, 'conc': 0.67, 'vista': 0.64, 'lic': 'Apache 2.0', 'cpu': 0.6, 'ragiona': True, 'lento': 3},
     {'id': 'qwen4', 'nome': 'Qwen4-35B-A3B', 'pi': 305, 'ii': 24, 'agente': 21.7, 'codice': 16.1, 'strumenti': 1, 'italiano': 0, 'strati': 40, 'kv0': 63, 'kv': 24.4, 'conc': 1, 'vista': 0.9, 'lic': 'Apache 2.0'},
     {'id': 'muse', 'nome': 'Muse Glimmer 1.5 30B', 'pi': 324, 'ii': 31, 'agente': 34.8, 'codice': 26.2, 'strumenti': 1, 'italiano': 0, 'strati': 52, 'kv0': 0, 'kv': 30, 'vista': 3.85, 'lic': 'Apache 2.0'},
     {'id': 'mistral', 'nome': 'Mistral 5 Nano', 'pi': 324, 'ii': 34, 'agente': 33.8, 'codice': 28.2, 'strumenti': 1, 'italiano': 0, 'strati': 40, 'kv0': 54, 'kv': 9.8, 'conc': 1.15, 'vista': 3.4, 'lic': 'Mistral 5', 'ragiona': True},
@@ -63,6 +64,34 @@ MISURE = [
     ('muse', 'RTX 4090', 53, 'llama.cpp', 'https://github.com/adeism/muse-glimmer-1.5-30b-rtx4090-audit', 'senza bozze'),
     ('muse', 'RTX 3090', 111, 'Glimmer-3090', 'https://github.com/OrtariaCore/Glimmer-3090', 'con DFlash-2'),
     ('deepseek', 'RTX 3090', 44, 'Delta', 'https://github.com/musicurgy/delta-inference-engine', '128 GB di RAM'),
+    ('qwen4', 'Instinct MI50 32 GB', 139, 'Ruby', 'https://github.com/G0ldd1/ruby-gfx906', 'a 150 W; 257 con le bozze'),
+    ('qwen4', 'Instinct MI50 32 GB', 67, 'llama.cpp', 'https://github.com/G0ldd1/ruby-gfx906', 'a 190 W'),
+    ('qwen4', 'Instinct MI50 32 GB', 90, 'Strata modificato', 'https://llamaperf.com/report/2aa35fc2-20ab-40d0-b985-a03483faaaf7', 'file a 6 bit'),
+    ('mistral', 'Instinct MI50 32 GB', 66, 'Ruby', 'https://github.com/G0ldd1/ruby-gfx906', 'file a 2 bit'),
+    ('mistral', 'Instinct MI50 32 GB', 55, 'llama.cpp', 'https://github.com/G0ldd1/ruby-gfx906', 'file a 2 bit'),
+    ('muse', 'Instinct MI50 32 GB', 32, 'Ruby', 'https://github.com/G0ldd1/ruby-gfx906', '59 con le bozze'),
+    ('muse', 'Instinct MI50 32 GB', 29, 'motore su misura', 'https://github.com/remiehneppo/muse-glimmer-1.5-gfx906', 'senza bozze'),
+    ('inkling', 'Instinct MI50 32 GB', 92, 'Ruby', 'https://github.com/G0ldd1/ruby-gfx906', ''),
+    ('inkling', 'Instinct MI50 32 GB', 28, 'llama.cpp', 'https://github.com/G0ldd1/ruby-gfx906/tree/main/models/inkling-2-mini', 'a 190 W'),
+    ('inkling', 'Radeon Pro V620', 56, 'vLLM', 'https://llamaperf.com/report/81901eb9-d3e4-450c-9269-5938707e659c', ''),
+    ('qwen4', 'Radeon Pro W7900', 54, 'llama.cpp', 'https://radeon-arena.com/zh/blog/model-qwen4-35b-a3b', ''),
+    ('qwen4', 'Radeon Pro W7900', 99, 'Radiance', 'https://radeon-arena.com/zh/blog/model-qwen4-35b-a3b', 'senza bozze'),
+    ('mini', 'Radeon Pro W7900', 125, 'llama.cpp', 'https://radeon-arena.com/blog/engine-llama-cpp/', ''),
+    ('qwen4', 'Radeon AI PRO R9700', 57, 'llama.cpp', 'https://radeon-arena.com/zh/blog/model-qwen4-35b-a3b', ''),
+    ('qwen4', 'Radeon AI PRO R9700', 188, 'Radiance', 'https://llamaperf.com/report/1a40602c-ac30-4d04-ad76-b4b6269032ae', 'con le bozze'),
+    ('muse', 'Radeon AI PRO R9700', 55, 'Radiance', 'https://llamaperf.com/report/5df88013-1e72-4e38-bcc5-5923a4c17b37', ''),
+    ('mistral', 'Radeon AI PRO R9700', 130, 'Radiance', 'https://llamaperf.com/report/9fc65829-e502-4970-8ad6-7a37355de496', ''),
+    ('qwen4', 'Tesla P40', 42, 'Strata', 'https://llamaperf.com/report/cdf6f990-1744-472f-ba3c-020bb4abd2e5', 'chat da 260.000 token'),
+    ('qwen4', 'Tesla P100', 23, 'llama.cpp', 'https://github.com/doteyeso-ops/qwen4-p100', 'senza cache degli esperti'),
+    ('qwen4', 'Tesla P100', 100, 'Strata modificato', 'https://llamaperf.com/report/3659be41-7b8a-4407-a00c-ec1c8a5ce1fe', ''),
+    ('mistral', 'Tesla P100', 66, 'Strata modificato', 'https://github.com/apple-t3a/strata-nano-p100', ''),
+    ('qwen4', 'Tesla V100 16 GB', 78, 'Strata', 'https://github.com/Niko1221/Strata/pull/7774', ''),
+    ('qwen4', 'Tesla V100 32 GB', 75, 'llama.cpp', 'https://www.reddit.com/r/LocalLLaMA/comments/1ycnndz/qwen435ba3b_4bit_needs_only_34_gb_of_vram_34_toks/', 'senza bozze'),
+    ('qwen4', 'Tesla V100 32 GB', 204, 'volta-revival', 'https://github.com/ddominet/volta-revival-35B', 'con le bozze'),
+    ('muse', 'Tesla V100 16 GB', 36, 'VoltaXceed', 'https://github.com/wjsghk7664/VoltaXceed-Dense', 'file a 4 bit, senza bozze'),
+    ('muse', 'L4', 16, 'motore su misura', 'https://github.com/vblearnstowritecode/muse-glimmer-gpu', 'senza bozze'),
+    ('mistral', 'RTX A6000', 132, 'chonk.cpp', 'https://github.com/V3sr/chonk.cpp', 'con le bozze'),
+    ('mistral', 'RTX PRO 6000', 110, 'llama.cpp', 'https://github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks', 'senza bozze'),
 ]
 MISURE_MAC = [
     ('qwen4', 'Mac M4 Pro', 51, 'llama.cpp', 'https://github.com/adityasinghborana/synapse', '24 GB'),

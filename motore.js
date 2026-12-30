@@ -42,16 +42,18 @@ function modiPossibili(m, q, pc, ctx, img) {
   if (tuttoRam <= ramLibera) modi.push(esito(uso / pc.bandaRam / 0.72 * 1000 / lena, 'cpu', 0, tuttoRam));
 
   if (pc.tipo !== 'cpu' && pc.vram) {
-    const k = pc.tipo === 'nvidia' ? 1 : 1.25;                    // Radeon e Arc: kernel meno rifiniti
+    // o: ms fissi per strato (pc.strato o la marca). Su Radeon pesano più della banda: MI50 e R9700 fanno quasi la stessa velocità.
+    // m.lento: modello con kernel poco curati fuori dalle RTX recenti (Inkling: MI50 28-42 token/s, P100 20-25).
+    const nv = pc.tipo === 'nvidia', o = (pc.strato || (nv ? 0.075 : 0.27)) * (!nv || pc.strato ? m.lento || 1 : 1), k = nv ? 1 : 1.1;
     const libera = pc.vram * GIB * 0.95 - pc.riservaVram, fissi = kv + vista;
     if (!q.E) {                                                   // denso
       const spazio = libera - fissi - 2, nella = Math.min(q.F, spazio), fuori = q.F - nella, ram = fuori + (q.D || 0) + 1.5;
       if (spazio > 0 && ram <= ramLibera) {
-        modi.push(esito((nella / pc.banda / 0.8 * 1000 + m.strati * 0.06) * k + fuori / pc.bandaRam / 0.75 * 1000, fuori > 0.05 ? 'strati' : 'scheda', nella + fissi + 0.9, ram));
+        modi.push(esito(nella / pc.banda / 0.8 * 1000 * k + m.strati * o * 0.8 + fuori / pc.bandaRam / 0.75 * 1000, fuori > 0.05 ? 'strati' : 'scheda', nella + fissi + 0.9, ram));
       }
     } else {
       const stretto = libera - q.F - fissi - 1.7, largo = libera - q.F - fissi - 3.3;
-      const base = (q.F / pc.banda / 0.7 * 1000 + m.strati * 0.075) * k, att = q.a * q.E;
+      const base = q.F / pc.banda / 0.7 * 1000 * k + m.strati * o, att = q.a * q.E;
       if (stretto >= q.E) {
         modi.push(esito(base + att / pc.banda / 0.7 * 1000 * k, 'scheda', q.F + q.E + fissi + 1.2, 2));
       } else if (stretto > 0) {
