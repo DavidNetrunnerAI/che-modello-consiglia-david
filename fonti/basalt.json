@@ -1,0 +1,938 @@
+[
+{
+"modello": "DeepSeek-V4.1-Flash",
+"scheda": "RTX 5060 Ti",
+"vram": 16,
+"prove": 1,
+"tps": 18.5,
+"ram_min": 504
+},
+{
+"modello": "DeepSeek-V4.1-Flash",
+"scheda": "RTX 5070 Ti",
+"vram": 16,
+"prove": 1,
+"tps": 34.9,
+"ram_min": 187
+},
+{
+"modello": "DeepSeek-V4.1-Flash",
+"scheda": "RTX 5090",
+"vram": 32,
+"prove": 8,
+"tps": 95.7,
+"ram_min": 188
+},
+{
+"modello": "DeepSeek-V4.1-Flash",
+"scheda": "RTX 5090 portatile",
+"vram": 24,
+"prove": 1,
+"tps": 19.2,
+"ram_min": 255
+},
+{
+"modello": "DeepSeek-V4.1-Flash",
+"scheda": "RTX PRO 4500 Blackwell",
+"vram": 32,
+"prove": 2,
+"tps": 34.4,
+"ram_min": 499
+},
+{
+"modello": "DeepSeek-V4.1-Flash",
+"scheda": "RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+"vram": 96,
+"prove": 6,
+"tps": 95.0,
+"ram_min": 188
+},
+{
+"modello": "DeepSeek-V4.1-Flash",
+"scheda": "RTX PRO 6000 Blackwell Workstation Edition",
+"vram": 96,
+"prove": 3,
+"tps": 66.9,
+"ram_min": 188
+},
+{
+"modello": "ERNIE-5.5-Flash",
+"scheda": "RTX 5060 Ti",
+"vram": 16,
+"prove": 1,
+"tps": 20.3,
+"ram_min": 191
+},
+{
+"modello": "ERNIE-5.5-Flash",
+"scheda": "RTX 5090",
+"vram": 32,
+"prove": 1,
+"tps": 52.1,
+"ram_min": 247
+},
+{
+"modello": "ERNIE-5.5-Flash",
+"scheda": "RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+"vram": 96,
+"prove": 1,
+"tps": 61.5,
+"ram_min": 118
+},
+{
+"modello": "Gemma-4-12B",
+"scheda": "RTX 5060 Ti",
+"vram": 16,
+"prove": 1,
+"tps": 61.9,
+"ram_min": 61
+},
+{
+"modello": "Gemma-4-12B",
+"scheda": "RTX 5070 Ti",
+"vram": 16,
+"prove": 1,
+"tps": 112.5,
+"ram_min": 31
+},
+{
+"modello": "Gemma-4-12B",
+"scheda": "RTX 5090",
+"vram": 32,
+"prove": 1,
+"tps": 215.0,
+"ram_min": 247
+},
+{
+"modello": "Gemma-4-12B",
+"scheda": "RTX PRO 5000 72GB Blackwell",
+"vram": 72,
+"prove": 1,
+"tps": 155.7,
+"ram_min": 192
+},
+{
+"modello": "Gemma-4-26B-A4B",
+"scheda": "RTX 5050",
+"vram": 8,
+"prove": 1,
+"tps": 69.9,
+"ram_min": 61
+},
+{
+"modello": "Gemma-4-26B-A4B",
+"scheda": "RTX 5060",
+"vram": 8,
+"prove": 1,
+"tps": 26.7,
+"ram_min": 31
+},
+{
+"modello": "Gemma-4-26B-A4B",
+"scheda": "RTX 5060 Ti",
+"vram": 16,
+"prove": 3,
+"tps": 128.4,
+"ram_min": 46
+},
+{
+"modello": "Gemma-4-26B-A4B",
+"scheda": "RTX 5070",
+"vram": 12,
+"prove": 2,
+"tps": 178.2,
+"ram_min": 31
+},
+{
+"modello": "Gemma-4-26B-A4B",
+"scheda": "RTX 5070 Ti",
+"vram": 16,
+"prove": 2,
+"tps": 236.6,
+"ram_min": 60
+},
+{
+"modello": "Gemma-4-26B-A4B",
+"scheda": "RTX 5070 portatile",
+"vram": 8,
+"prove": 1,
+"tps": 61.0,
+"ram_min": 63
+},
+{
+"modello": "Gemma-4-26B-A4B",
+"scheda": "RTX 5080",
+"vram": 16,
+"prove": 4,
+"tps": 242.0,
+"ram_min": 31
+},
+{
+"modello": "Gemma-4-26B-A4B",
+"scheda": "RTX 5090",
+"vram": 32,
+"prove": 1,
+"tps": 435.2,
+"ram_min": 247
+},
+{
+"modello": "Gemma-4-31B",
+"scheda": "RTX 5090",
+"vram": 32,
+"prove": 2,
+"tps": 129.0,
+"ram_min": 90
+},
+{
+"modello": "Gemma-4-31B",
+"scheda": "RTX PRO 4500 Blackwell",
+"vram": 32,
+"prove": 1,
+"tps": 68.2,
+"ram_min": 126
+},
+{
+"modello": "Gemma-4-31B",
+"scheda": "RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+"vram": 96,
+"prove": 1,
+"tps": 94.7,
+"ram_min": 188
+},
+{
+"modello": "Gemma-4-31B",
+"scheda": "RTX PRO 6000 Blackwell Workstation Edition",
+"vram": 96,
+"prove": 1,
+"tps": 103.6,
+"ram_min": 188
+},
+{
+"modello": "Hy4-flash",
+"scheda": "GB10",
+"vram": 122,
+"prove": 2,
+"tps": 27.5,
+"ram_min": 122
+},
+{
+"modello": "Hy4-flash",
+"scheda": "RTX 5060 Ti",
+"vram": 16,
+"prove": 1,
+"tps": 23.9,
+"ram_min": 191
+},
+{
+"modello": "Hy4-flash",
+"scheda": "RTX 5090",
+"vram": 32,
+"prove": 1,
+"tps": 76.0,
+"ram_min": 247
+},
+{
+"modello": "Hy4-flash",
+"scheda": "RTX 5090 portatile",
+"vram": 24,
+"prove": 1,
+"tps": 50.7,
+"ram_min": 94
+},
+{
+"modello": "Hy4-flash",
+"scheda": "RTX PRO 4500 Blackwell",
+"vram": 32,
+"prove": 1,
+"tps": 61.9,
+"ram_min": 126
+},
+{
+"modello": "Hy4-flash",
+"scheda": "RTX PRO 5000 Blackwell",
+"vram": 48,
+"prove": 1,
+"tps": 88.4,
+"ram_min": 252
+},
+{
+"modello": "Hy4-flash",
+"scheda": "RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+"vram": 96,
+"prove": 1,
+"tps": 120.8,
+"ram_min": 118
+},
+{
+"modello": "Inkling-2-Mini",
+"scheda": "GB10",
+"vram": 122,
+"prove": 1,
+"tps": 51.5,
+"ram_min": 122
+},
+{
+"modello": "Inkling-2-Mini",
+"scheda": "RTX 5050",
+"vram": 8,
+"prove": 1,
+"tps": 39.9,
+"ram_min": 61
+},
+{
+"modello": "Inkling-2-Mini",
+"scheda": "RTX 5060 Ti",
+"vram": 16,
+"prove": 10,
+"tps": 90.4,
+"ram_min": 31
+},
+{
+"modello": "Inkling-2-Mini",
+"scheda": "RTX 5070",
+"vram": 12,
+"prove": 4,
+"tps": 75.0,
+"ram_min": 23
+},
+{
+"modello": "Inkling-2-Mini",
+"scheda": "RTX 5070 Ti",
+"vram": 16,
+"prove": 3,
+"tps": 161.8,
+"ram_min": 60
+},
+{
+"modello": "Inkling-2-Mini",
+"scheda": "RTX 5070 Ti portatile",
+"vram": 12,
+"prove": 1,
+"tps": 86.3,
+"ram_min": 62
+},
+{
+"modello": "Inkling-2-Mini",
+"scheda": "RTX 5080",
+"vram": 16,
+"prove": 7,
+"tps": 166.1,
+"ram_min": 31
+},
+{
+"modello": "Inkling-2-Mini",
+"scheda": "RTX 5090",
+"vram": 32,
+"prove": 6,
+"tps": 299.5,
+"ram_min": 64
+},
+{
+"modello": "Inkling-2-Mini",
+"scheda": "RTX PRO 4500 Blackwell",
+"vram": 32,
+"prove": 2,
+"tps": 162.9,
+"ram_min": 126
+},
+{
+"modello": "Inkling-2-Mini",
+"scheda": "RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+"vram": 96,
+"prove": 1,
+"tps": 262.7,
+"ram_min": 118
+},
+{
+"modello": "Inkling-2-Mini",
+"scheda": "RTX PRO 6000 Blackwell Workstation Edition",
+"vram": 96,
+"prove": 3,
+"tps": 279.7,
+"ram_min": 62
+},
+{
+"modello": "Mistral-5-Nano",
+"scheda": "GB10",
+"vram": 122,
+"prove": 2,
+"tps": 45.7,
+"ram_min": 122
+},
+{
+"modello": "Mistral-5-Nano",
+"scheda": "RTX 5050",
+"vram": 8,
+"prove": 1,
+"tps": 79.2,
+"ram_min": 61
+},
+{
+"modello": "Mistral-5-Nano",
+"scheda": "RTX 5060 Ti",
+"vram": 8,
+"prove": 1,
+"tps": 53.8,
+"ram_min": 247
+},
+{
+"modello": "Mistral-5-Nano",
+"scheda": "RTX 5060 Ti",
+"vram": 16,
+"prove": 8,
+"tps": 85.2,
+"ram_min": 61
+},
+{
+"modello": "Mistral-5-Nano",
+"scheda": "RTX 5070",
+"vram": 12,
+"prove": 1,
+"tps": 74.3,
+"ram_min": 63
+},
+{
+"modello": "Mistral-5-Nano",
+"scheda": "RTX 5070 Ti",
+"vram": 16,
+"prove": 4,
+"tps": 151.7,
+"ram_min": 60
+},
+{
+"modello": "Mistral-5-Nano",
+"scheda": "RTX 5080",
+"vram": 16,
+"prove": 8,
+"tps": 108.4,
+"ram_min": 61
+},
+{
+"modello": "Mistral-5-Nano",
+"scheda": "RTX 5090",
+"vram": 32,
+"prove": 11,
+"tps": 354.9,
+"ram_min": 47
+},
+{
+"modello": "Mistral-5-Nano",
+"scheda": "RTX 5090 D",
+"vram": 32,
+"prove": 1,
+"tps": 437.9,
+"ram_min": 94
+},
+{
+"modello": "Mistral-5-Nano",
+"scheda": "RTX 5090 portatile",
+"vram": 24,
+"prove": 1,
+"tps": 153.2,
+"ram_min": 91
+},
+{
+"modello": "Mistral-5-Nano",
+"scheda": "RTX PRO 4500 Blackwell",
+"vram": 32,
+"prove": 3,
+"tps": 214.2,
+"ram_min": 61
+},
+{
+"modello": "Mistral-5-Nano",
+"scheda": "RTX PRO 5000 Blackwell",
+"vram": 48,
+"prove": 1,
+"tps": 237.8,
+"ram_min": 93
+},
+{
+"modello": "Mistral-5-Nano",
+"scheda": "RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+"vram": 96,
+"prove": 1,
+"tps": 320.5,
+"ram_min": 188
+},
+{
+"modello": "Mistral-5-Nano",
+"scheda": "RTX PRO 6000 Blackwell Workstation Edition",
+"vram": 96,
+"prove": 4,
+"tps": 331.9,
+"ram_min": 59
+},
+{
+"modello": "Mistral-5-Nano",
+"scheda": "RTX Spark N1X (6144-core Blackwell RTX GPU)",
+"vram": 126,
+"prove": 1,
+"tps": 55.7,
+"ram_min": 126
+},
+{
+"modello": "Muse-Glimmer-1.5-30B",
+"scheda": "GB10",
+"vram": 122,
+"prove": 2,
+"tps": 33.4,
+"ram_min": 122
+},
+{
+"modello": "Muse-Glimmer-1.5-30B",
+"scheda": "RTX 5070 Ti",
+"vram": 16,
+"prove": 8,
+"tps": 124.5,
+"ram_min": 30
+},
+{
+"modello": "Muse-Glimmer-1.5-30B",
+"scheda": "RTX 5080",
+"vram": 16,
+"prove": 4,
+"tps": 136.4,
+"ram_min": 23
+},
+{
+"modello": "Muse-Glimmer-1.5-30B",
+"scheda": "RTX 5090",
+"vram": 32,
+"prove": 16,
+"tps": 239.1,
+"ram_min": 47
+},
+{
+"modello": "Muse-Glimmer-1.5-30B",
+"scheda": "RTX 5090 portatile",
+"vram": 24,
+"prove": 1,
+"tps": 115.2,
+"ram_min": 91
+},
+{
+"modello": "Muse-Glimmer-1.5-30B",
+"scheda": "RTX PRO 4000 Blackwell",
+"vram": 24,
+"prove": 3,
+"tps": 84.5,
+"ram_min": 125
+},
+{
+"modello": "Muse-Glimmer-1.5-30B",
+"scheda": "RTX PRO 4000 Blackwell SFF Edition",
+"vram": 24,
+"prove": 1,
+"tps": 49.7,
+"ram_min": 31
+},
+{
+"modello": "Muse-Glimmer-1.5-30B",
+"scheda": "RTX PRO 4500 Blackwell",
+"vram": 32,
+"prove": 1,
+"tps": 133.2,
+"ram_min": 78
+},
+{
+"modello": "Muse-Glimmer-1.5-30B",
+"scheda": "RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+"vram": 96,
+"prove": 1,
+"tps": 214.6,
+"ram_min": 188
+},
+{
+"modello": "Muse-Glimmer-1.5-30B",
+"scheda": "RTX PRO 6000 Blackwell Workstation Edition",
+"vram": 96,
+"prove": 5,
+"tps": 233.7,
+"ram_min": 59
+},
+{
+"modello": "Qwen3.6-35B-A3B",
+"scheda": "RTX 5090",
+"vram": 32,
+"prove": 3,
+"tps": 580.2,
+"ram_min": 32
+},
+{
+"modello": "Qwen3.8-27B",
+"scheda": "GB10",
+"vram": 122,
+"prove": 1,
+"tps": 27.1,
+"ram_min": 122
+},
+{
+"modello": "Qwen3.8-27B",
+"scheda": "RTX 5090",
+"vram": 32,
+"prove": 8,
+"tps": 219.3,
+"ram_min": 30
+},
+{
+"modello": "Qwen3.8-27B",
+"scheda": "RTX PRO 4500 Blackwell",
+"vram": 32,
+"prove": 2,
+"tps": 102.0,
+"ram_min": 126
+},
+{
+"modello": "Qwen3.8-27B",
+"scheda": "RTX PRO 6000 Blackwell Workstation Edition",
+"vram": 96,
+"prove": 2,
+"tps": 209.3,
+"ram_min": 62
+},
+{
+"modello": "Qwen3.8-Flash-Next",
+"scheda": "GB10",
+"vram": 122,
+"prove": 7,
+"tps": 61.4,
+"ram_min": 122
+},
+{
+"modello": "Qwen3.8-Flash-Next",
+"scheda": "RTX 5060 Ti",
+"vram": 16,
+"prove": 16,
+"tps": 69.2,
+"ram_min": 61
+},
+{
+"modello": "Qwen3.8-Flash-Next",
+"scheda": "RTX 5070",
+"vram": 12,
+"prove": 1,
+"tps": 93.6,
+"ram_min": 61
+},
+{
+"modello": "Qwen3.8-Flash-Next",
+"scheda": "RTX 5070 Ti",
+"vram": 16,
+"prove": 22,
+"tps": 109.7,
+"ram_min": 62
+},
+{
+"modello": "Qwen3.8-Flash-Next",
+"scheda": "RTX 5070 Ti portatile",
+"vram": 12,
+"prove": 2,
+"tps": 73.9,
+"ram_min": 62
+},
+{
+"modello": "Qwen3.8-Flash-Next",
+"scheda": "RTX 5080",
+"vram": 16,
+"prove": 18,
+"tps": 114.5,
+"ram_min": 61
+},
+{
+"modello": "Qwen3.8-Flash-Next",
+"scheda": "RTX 5090",
+"vram": 32,
+"prove": 28,
+"tps": 234.9,
+"ram_min": 61
+},
+{
+"modello": "Qwen3.8-Flash-Next",
+"scheda": "RTX 5090 D",
+"vram": 32,
+"prove": 3,
+"tps": 259.0,
+"ram_min": 94
+},
+{
+"modello": "Qwen3.8-Flash-Next",
+"scheda": "RTX 5090 portatile",
+"vram": 24,
+"prove": 7,
+"tps": 115.7,
+"ram_min": 51
+},
+{
+"modello": "Qwen3.8-Flash-Next",
+"scheda": "RTX PRO 1000 Blackwell Generation portatile",
+"vram": 8,
+"prove": 1,
+"tps": 31.9,
+"ram_min": 94
+},
+{
+"modello": "Qwen3.8-Flash-Next",
+"scheda": "RTX PRO 4000 Blackwell",
+"vram": 24,
+"prove": 12,
+"tps": 130.7,
+"ram_min": 121
+},
+{
+"modello": "Qwen3.8-Flash-Next",
+"scheda": "RTX PRO 4500 Blackwell",
+"vram": 32,
+"prove": 4,
+"tps": 175.9,
+"ram_min": 126
+},
+{
+"modello": "Qwen3.8-Flash-Next",
+"scheda": "RTX PRO 5000 72GB Blackwell",
+"vram": 72,
+"prove": 2,
+"tps": 248.4,
+"ram_min": 192
+},
+{
+"modello": "Qwen3.8-Flash-Next",
+"scheda": "RTX PRO 5000 Blackwell",
+"vram": 48,
+"prove": 3,
+"tps": 233.8,
+"ram_min": 61
+},
+{
+"modello": "Qwen3.8-Flash-Next",
+"scheda": "RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+"vram": 96,
+"prove": 6,
+"tps": 302.2,
+"ram_min": 123
+},
+{
+"modello": "Qwen3.8-Flash-Next",
+"scheda": "RTX PRO 6000 Blackwell Workstation Edition",
+"vram": 96,
+"prove": 4,
+"tps": 300.1,
+"ram_min": 123
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "GB10",
+"vram": 120,
+"prove": 1,
+"tps": 95.4,
+"ram_min": 120
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "GB10",
+"vram": 122,
+"prove": 7,
+"tps": 86.6,
+"ram_min": 122
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "RTX 5050",
+"vram": 8,
+"prove": 3,
+"tps": 132.1,
+"ram_min": 61
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "RTX 5050 portatile",
+"vram": 8,
+"prove": 1,
+"tps": 108.8,
+"ram_min": 31
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "RTX 5060",
+"vram": 8,
+"prove": 4,
+"tps": 93.3,
+"ram_min": 30
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "RTX 5060 Ti",
+"vram": 16,
+"prove": 41,
+"tps": 153.6,
+"ram_min": 16
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "RTX 5060 portatile",
+"vram": 8,
+"prove": 5,
+"tps": 96.3,
+"ram_min": 30
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "RTX 5070",
+"vram": 12,
+"prove": 14,
+"tps": 188.7,
+"ram_min": 23
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "RTX 5070 Ti",
+"vram": 16,
+"prove": 49,
+"tps": 250.6,
+"ram_min": 30
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "RTX 5070 Ti portatile",
+"vram": 12,
+"prove": 6,
+"tps": 164.4,
+"ram_min": 31
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "RTX 5070 portatile",
+"vram": 8,
+"prove": 2,
+"tps": 125.5,
+"ram_min": 62
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "RTX 5070 portatile",
+"vram": 12,
+"prove": 1,
+"tps": 130.4,
+"ram_min": 95
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "RTX 5080",
+"vram": 16,
+"prove": 43,
+"tps": 280.0,
+"ram_min": 31
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "RTX 5080 portatile",
+"vram": 16,
+"prove": 3,
+"tps": 214.7,
+"ram_min": 30
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "RTX 5090",
+"vram": 32,
+"prove": 44,
+"tps": 417.4,
+"ram_min": 30
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "RTX 5090 D",
+"vram": 32,
+"prove": 2,
+"tps": 432.8,
+"ram_min": 94
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "RTX 5090 portatile",
+"vram": 24,
+"prove": 8,
+"tps": 240.5,
+"ram_min": 62
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "RTX PRO 2000 Blackwell",
+"vram": 16,
+"prove": 1,
+"tps": 130.1,
+"ram_min": 62
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "RTX PRO 2000 Blackwell Generation portatile",
+"vram": 8,
+"prove": 1,
+"tps": 118.4,
+"ram_min": 31
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "RTX PRO 4000 Blackwell",
+"vram": 24,
+"prove": 5,
+"tps": 241.7,
+"ram_min": 30
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "RTX PRO 4000 Blackwell SFF Edition",
+"vram": 24,
+"prove": 1,
+"tps": 165.1,
+"ram_min": 31
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "RTX PRO 4500 Blackwell",
+"vram": 32,
+"prove": 6,
+"tps": 307.1,
+"ram_min": 61
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "RTX PRO 5000 72GB Blackwell",
+"vram": 72,
+"prove": 1,
+"tps": 343.8,
+"ram_min": 249
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "RTX PRO 5000 Blackwell",
+"vram": 48,
+"prove": 1,
+"tps": 407.0,
+"ram_min": 93
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "RTX PRO 5000 Blackwell Generation portatile",
+"vram": 24,
+"prove": 1,
+"tps": 211.3,
+"ram_min": 63
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+"vram": 96,
+"prove": 11,
+"tps": 399.3,
+"ram_min": 92
+},
+{
+"modello": "Qwen4-35B-A3B",
+"scheda": "RTX PRO 6000 Blackwell Workstation Edition",
+"vram": 96,
+"prove": 8,
+"tps": 451.4,
+"ram_min": 188
+}
+]

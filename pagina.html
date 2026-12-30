@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; form-action 'none'; base-uri 'none'">
+<title>Che modello mi consiglia David?</title>
+<style>
+/*FONT*/
+:root{--bg:#101416;--tint:#1B2529;--line:#425052;--paper:#F3EFE6;--ash:#B1C0C2;--orange:#FFA064;--mint:#77E1CE;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--paper);font:500 17px/1.5 InterD,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.pagina{max-width:1240px;margin:0 auto;padding:28px 28px 64px}
+header{border-bottom:2px solid var(--line);padding-bottom:22px;margin-bottom:30px}
+.marchio{font-weight:900;font-size:19px;letter-spacing:.01em}
+.marchio i{color:var(--orange);font-style:normal}
+h1{font-weight:900;font-size:clamp(34px,5vw,58px);line-height:1.02;letter-spacing:-.025em;margin:14px 0 12px;text-wrap:balance}
+header p{color:var(--ash);margin:0;max-width:62ch}
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:52px;align-items:start}
+h2{font-weight:900;font-size:24px;letter-spacing:-.01em;margin:0 0 14px}
+#domande h2:not(:first-child){margin-top:40px}
+fieldset{border:0;padding:0;margin:0 0 26px;min-width:0}
+legend,.campo>label{font-weight:700;padding:0;margin-bottom:8px;display:block}
+.campo{margin-bottom:20px}
+.aiuto{color:var(--ash);font-size:15px;margin:6px 0 0}
+.scelte{display:grid;gap:2px}
+.scelte label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:9px 10px;margin:0 -10px;border-radius:6px;cursor:pointer}
+.scelte label:hover{background:var(--tint)}
+.scelte input{appearance:none;flex:none;width:22px;height:22px;margin:2px 0 0;border:2px solid var(--line);background:var(--bg);border-radius:4px;display:grid;place-content:center;cursor:pointer}
+.scelte input[type=radio]{border-radius:50%}
+.scelte input:checked{border-color:var(--mint);background:var(--mint)}
+.scelte input:checked::after{content:"";width:12px;height:12px;background:var(--bg);clip-path:polygon(14% 48%,0 62%,40% 100%,100% 18%,85% 6%,39% 72%)}
+.scelte input[type=radio]:checked::after{clip-path:circle(38%)}
+.scelte small{display:block;color:var(--ash);font-size:15px;line-height:1.4}
+select,textarea{width:100%;font:inherit;color:var(--paper);background:var(--tint);border:2px solid var(--line);border-radius:6px;padding:10px 12px;min-height:48px}
+textarea{font:400 14px/1.45 MonoD,monospace;min-height:64px;resize:vertical}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+button{font:700 15px/1 InterD,system-ui,sans-serif;color:var(--bg);background:var(--mint);border:0;border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{background:#9BECDD}
+details{border-top:1px solid var(--line);padding:12px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+pre{font:400 14px/1.5 MonoD,monospace;background:var(--tint);border-radius:6px;padding:14px;margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#esito{position:sticky;top:22px}
+.vuoto{color:var(--ash);border:2px dashed var(--line);border-radius:8px;padding:30px 26px}
+.ruoli{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));border:2px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:26px}
+.ruoli button{background:transparent;color:var(--paper);border-radius:0;text-align:left;padding:14px;min-height:148px;display:flex;flex-direction:column;gap:5px;font-weight:500;line-height:1.3;border-left:2px solid var(--line)}
+.ruoli button:first-child{border-left:0}
+.ruoli button:hover{background:var(--tint)}
+.ruoli button[aria-selected=true]{background:var(--paper);color:var(--bg)}
+.ruoli .r{font-size:14px;color:var(--ash)}
+.ruoli button[aria-selected=true] .r{color:#43504F}
+.ruoli .n{font-weight:900;font-size:19px;letter-spacing:-.01em;line-height:1.15;text-wrap:balance}
+.ruoli .v{font:400 14px/1.4 MonoD,monospace;margin-top:auto}
+.ruoli .s{font-size:13px;font-weight:700;color:var(--orange)}
+.ruoli button[aria-selected=true] .s{color:#9A4300}
+#scheda h3{font-weight:900;font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+#scheda h4{font-size:17px;font-weight:900;margin:26px 0 6px}
+#scheda p{margin:0 0 12px;max-width:62ch}
+dl{display:grid;grid-template-columns:repeat(4,auto);gap:4px 26px;justify-content:start;margin:18px 0}
+dl div{display:flex;flex-direction:column-reverse}
+dt{color:var(--ash);font-size:14px}
+dd{margin:0;font:400 19px/1.3 MonoD,monospace}
+.nota{color:var(--ash);font-size:15px}
+.avviso{color:var(--orange)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td{padding:7px 14px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-family:MonoD,monospace;white-space:nowrap}
+a{color:var(--mint)}
+footer{margin-top:54px;border-top:2px solid var(--line);padding-top:20px;color:var(--ash);font-size:15px}
+footer p{max-width:80ch;margin:0 0 10px}
+[hidden]{display:none!important}
+@media(max-width:900px){.pagina{padding:20px 18px 48px}main{grid-template-columns:minmax(0,1fr);gap:36px}#esito{position:static}}
+@media(max-width:560px){.ruoli{grid-template-columns:minmax(0,1fr)}.ruoli button{border-left:0;border-top:2px solid var(--line);min-height:0}.ruoli button:first-child{border-top:0}.ruoli .v{margin-top:2px}dl{grid-template-columns:repeat(2,auto)}}
+</style>
+</head>
+<body>
+<div class="pagina">
+<header>
+  <div class="marchio">DAVID<i>//</i> Silicio locale</div>
+  <h1>Che modello mi consiglia David?</h1>
+  <p>Dimmi che PC hai e che cosa ci vuoi fare. Ti propongo il più intelligente, il più bilanciato e il più veloce, con la velocità che puoi aspettarti e il comando per accenderli. La pagina funziona senza rete e non manda niente a nessuno.</p>
+</header>
+<main>
+<form id="domande" autocomplete="off">
+  <h2>Il tuo PC</h2>
+  <div class="campo">
+    <label for="gpu">Scheda video</label>
+    <select id="gpu"></select>
+    <p class="aiuto" id="gpu-aiuto"></p>
+  </div>
+  <div class="due">
+    <div class="campo"><label for="ram">RAM</label>
+      <select id="ram"><option value="">Scegli</option></select></div>
+    <div class="campo" id="campo-tipo"><label for="tipo">Tipo di RAM</label>
+      <select id="tipo"><option value="38">Non lo so</option><option value="38" data-t="24">DDR4</option><option value="62" data-t="26">DDR5</option></select></div>
+  </div>
+  <div class="campo"><label for="disco">Spazio libero sul disco SSD</label>
+    <select id="disco"><option value="2000">Non è un problema</option><option value="12">Meno di 15 GB</option><option value="30">15-40 GB</option><option value="50">40-60 GB</option><option value="100">60-150 GB</option><option value="290">270-320 GB</option></select></div>
+  <details>
+    <summary>Non sai che cosa c'è dentro? Fattelo dire dal PC</summary>
+    <p class="aiuto">Copia il comando del tuo sistema nel terminale, poi incolla qui sotto la riga che risponde. Legge solo nome della scheda, RAM e spazio libero. Quello per Linux l'ho provato; gli altri due non ancora su un PC vero: se rispondono male, scegli a mano.</p>
+    <p class="aiuto"><b>Windows</b>, in PowerShell</p><pre>/*WIN*/</pre>
+    <p class="aiuto"><b>Linux</b></p><pre>/*LIN*/</pre>
+    <p class="aiuto"><b>Mac</b></p><pre>/*MAC*/</pre>
+    <label for="incolla" class="aiuto">La riga che comincia con DAVID</label>
+    <textarea id="incolla" spellcheck="false"></textarea>
+    <p class="aiuto" id="incolla-esito" role="status"></p>
+  </details>
+
+  <h2>Che cosa ci fai</h2>
+  <fieldset><legend>Vuoi chattare o metterlo in un agente?</legend><div class="scelte">
+    <label><input type="checkbox" name="uso" value="chat" checked><span>Chattare<small>Tu scrivi, lui risponde.</small></span></label>
+    <label><input type="checkbox" name="uso" value="agente"><span>Metterlo in un agente<small>Un programma che apre file, lancia comandi e va avanti da solo.</small></span></label>
+  </div></fieldset>
+  <fieldset data-se="chat"><legend>Di che cosa parlate?</legend><div class="scelte">
+    <label><input type="checkbox" name="chat" value="testi" checked><span>Domande, testi, idee</span></label>
+    <label><input type="checkbox" name="chat" value="documenti"><span>Documenti lunghi da leggere e riassumere</span></label>
+    <label><input type="checkbox" name="chat" value="codice"><span>Codice</span></label>
+  </div></fieldset>
+  <fieldset data-se="agente"><legend>Che lavori gli dai?</legend><div class="scelte">
+    <label><input type="checkbox" name="lavori" value="piccoli" checked><span>Piccoli file e compiti brevi</span></label>
+    <label><input type="checkbox" name="lavori" value="progetti"><span>Progetti complessi, con più file</span></label>
+    <label><input type="checkbox" name="lavori" value="lunghi"><span>Lavori molto lunghi<small>Lo lasci andare per ore.</small></span></label>
+  </div></fieldset>
+  <fieldset data-se="chat"><legend>Quanto aspetti per una risposta migliore?</legend><div class="scelte">
+    <label><input type="radio" name="attesa" value="poco"><span>Poco, voglio che scriva subito</span></label>
+    <label><input type="radio" name="attesa" value="giusto" checked><span>Un minuto o due vanno bene</span></label>
+    <label><input type="radio" name="attesa" value="tanto"><span>Anche cinque minuti, se è più bravo</span></label>
+  </div></fieldset>
+  <fieldset><legend>In che lingua gli scrivi?</legend><div class="scelte">
+    <label><input type="radio" name="lingua" value="italiano" checked><span>Italiano</span></label>
+    <label><input type="radio" name="lingua" value="inglese"><span>Inglese</span></label>
+  </div></fieldset>
+  <fieldset><legend>Deve anche guardare immagini?</legend><div class="scelte">
+    <label><input type="radio" name="immagini" value="no" checked><span>No</span></label>
+    <label><input type="radio" name="immagini" value="si"><span>Sì, foto e schermate</span></label>
+  </div></fieldset>
+  <fieldset><legend>Lo vuoi uncensored?</legend><div class="scelte">
+    <label><input type="radio" name="uncensored" value="no" checked><span>No, l'originale</span></label>
+    <label><input type="radio" name="uncensored" value="si"><span>Sì<small>Una copia modificata da terzi perché non rifiuti le richieste.</small></span></label>
+  </div></fieldset>
+  <fieldset><legend>Che cosa resta aperto mentre lavora?</legend><div class="scelte">
+    <label><input type="radio" name="aperto" value="niente"><span>Quasi niente</span></label>
+    <label><input type="radio" name="aperto" value="browser" checked><span>Browser e programmi leggeri</span></label>
+    <label><input type="radio" name="aperto" value="pesanti"><span>Giochi o programmi pesanti</span></label>
+  </div></fieldset>
+</form>
+<section id="esito" aria-live="polite"></section>
+</main>
+<footer>
+  <p>La velocità è una stima per llama.cpp, senza trucchi per indovinare i token. L'ho tarata sul mio PC e controllata su /*NALTRI*/ misure pubbliche di altri: metà cade entro il /*MEDIANO*/%, la peggiore è fuori del /*MASSIMO*/%. I punteggi sono di Artificial Analysis, sul modello originale e non compresso.</p>
+  <p>Dati del 30 dicembre 2026. I modelli cambiano ogni settimana: se leggi questa pagina molto dopo, controlla nell'Officina se ce n'è una nuova. David è un personaggio IA.</p>
+</footer>
+</div>
+<script>
+/*MOTORE*/
+const D = /*DATI*/;
+/*PAGINA*/
+</script>
+</body>
+</html>

@@ -1,0 +1,569 @@
+[
+{
+"nome": "GTX 1060 6 GB",
+"marca": "NVIDIA",
+"fam": "GTX 10",
+"vram": 6.0,
+"banda": 192
+},
+{
+"nome": "GTX 1070",
+"marca": "NVIDIA",
+"fam": "GTX 10",
+"vram": 8.0,
+"banda": 256
+},
+{
+"nome": "GTX 1070 Ti",
+"marca": "NVIDIA",
+"fam": "GTX 10",
+"vram": 8.0,
+"banda": 256
+},
+{
+"nome": "GTX 1080",
+"marca": "NVIDIA",
+"fam": "GTX 10",
+"vram": 8.0,
+"banda": 320
+},
+{
+"nome": "GTX 1080 Ti",
+"marca": "NVIDIA",
+"fam": "GTX 10",
+"vram": 11.0,
+"banda": 484
+},
+{
+"nome": "GTX 1650",
+"marca": "NVIDIA",
+"fam": "GTX 16",
+"vram": 4.0,
+"banda": 128
+},
+{
+"nome": "GTX 1660",
+"marca": "NVIDIA",
+"fam": "GTX 16",
+"vram": 6.0,
+"banda": 192
+},
+{
+"nome": "GTX 1660 SUPER",
+"marca": "NVIDIA",
+"fam": "GTX 16",
+"vram": 6.0,
+"banda": 336
+},
+{
+"nome": "GTX 1660 Ti",
+"marca": "NVIDIA",
+"fam": "GTX 16",
+"vram": 6.0,
+"banda": 288
+},
+{
+"nome": "RTX 2060",
+"marca": "NVIDIA",
+"fam": "RTX 20",
+"vram": 6.0,
+"banda": 336
+},
+{
+"nome": "RTX 2060 12 GB",
+"marca": "NVIDIA",
+"fam": "RTX 20",
+"vram": 12.0,
+"banda": 336
+},
+{
+"nome": "RTX 2060 SUPER",
+"marca": "NVIDIA",
+"fam": "RTX 20",
+"vram": 8.0,
+"banda": 448
+},
+{
+"nome": "RTX 2070",
+"marca": "NVIDIA",
+"fam": "RTX 20",
+"vram": 8.0,
+"banda": 448
+},
+{
+"nome": "RTX 2070 SUPER",
+"marca": "NVIDIA",
+"fam": "RTX 20",
+"vram": 8.0,
+"banda": 448
+},
+{
+"nome": "RTX 2080",
+"marca": "NVIDIA",
+"fam": "RTX 20",
+"vram": 8.0,
+"banda": 448
+},
+{
+"nome": "RTX 2080 SUPER",
+"marca": "NVIDIA",
+"fam": "RTX 20",
+"vram": 8.0,
+"banda": 496
+},
+{
+"nome": "RTX 2080 Ti",
+"marca": "NVIDIA",
+"fam": "RTX 20",
+"vram": 11.0,
+"banda": 616
+},
+{
+"nome": "RTX 3050 8 GB",
+"marca": "NVIDIA",
+"fam": "RTX 30",
+"vram": 8.0,
+"banda": 224
+},
+{
+"nome": "RTX 3060 8 GB",
+"marca": "NVIDIA",
+"fam": "RTX 30",
+"vram": 8.0,
+"banda": 240
+},
+{
+"nome": "RTX 3060 12 GB",
+"marca": "NVIDIA",
+"fam": "RTX 30",
+"vram": 12.0,
+"banda": 360
+},
+{
+"nome": "RTX 3060 Ti",
+"marca": "NVIDIA",
+"fam": "RTX 30",
+"vram": 8.0,
+"banda": 448
+},
+{
+"nome": "RTX 3070",
+"marca": "NVIDIA",
+"fam": "RTX 30",
+"vram": 8.0,
+"banda": 448
+},
+{
+"nome": "RTX 3070 Ti",
+"marca": "NVIDIA",
+"fam": "RTX 30",
+"vram": 8.0,
+"banda": 608
+},
+{
+"nome": "RTX 3080",
+"marca": "NVIDIA",
+"fam": "RTX 30",
+"vram": 10.0,
+"banda": 760
+},
+{
+"nome": "RTX 3080 12 GB",
+"marca": "NVIDIA",
+"fam": "RTX 30",
+"vram": 12.0,
+"banda": 912
+},
+{
+"nome": "RTX 3080 Ti",
+"marca": "NVIDIA",
+"fam": "RTX 30",
+"vram": 12.0,
+"banda": 912
+},
+{
+"nome": "RTX 3090",
+"marca": "NVIDIA",
+"fam": "RTX 30",
+"vram": 24.0,
+"banda": 936
+},
+{
+"nome": "RTX 3090 Ti",
+"marca": "NVIDIA",
+"fam": "RTX 30",
+"vram": 24.0,
+"banda": 1010
+},
+{
+"nome": "RTX 4060",
+"marca": "NVIDIA",
+"fam": "RTX 40",
+"vram": 8.0,
+"banda": 272
+},
+{
+"nome": "RTX 4060 Ti 8 GB",
+"marca": "NVIDIA",
+"fam": "RTX 40",
+"vram": 8.0,
+"banda": 288
+},
+{
+"nome": "RTX 4060 Ti 16 GB",
+"marca": "NVIDIA",
+"fam": "RTX 40",
+"vram": 16.0,
+"banda": 288
+},
+{
+"nome": "RTX 4070",
+"marca": "NVIDIA",
+"fam": "RTX 40",
+"vram": 12.0,
+"banda": 504
+},
+{
+"nome": "RTX 4070 SUPER",
+"marca": "NVIDIA",
+"fam": "RTX 40",
+"vram": 12.0,
+"banda": 504
+},
+{
+"nome": "RTX 4070 Ti",
+"marca": "NVIDIA",
+"fam": "RTX 40",
+"vram": 12.0,
+"banda": 504
+},
+{
+"nome": "RTX 4070 Ti SUPER",
+"marca": "NVIDIA",
+"fam": "RTX 40",
+"vram": 16.0,
+"banda": 672
+},
+{
+"nome": "RTX 4080",
+"marca": "NVIDIA",
+"fam": "RTX 40",
+"vram": 16.0,
+"banda": 717
+},
+{
+"nome": "RTX 4080 SUPER",
+"marca": "NVIDIA",
+"fam": "RTX 40",
+"vram": 16.0,
+"banda": 736
+},
+{
+"nome": "RTX 4090",
+"marca": "NVIDIA",
+"fam": "RTX 40",
+"vram": 24.0,
+"banda": 1010
+},
+{
+"nome": "RTX 4050 portatile",
+"marca": "NVIDIA",
+"fam": "RTX 40",
+"vram": 6.0,
+"banda": 192
+},
+{
+"nome": "RTX 4060 portatile",
+"marca": "NVIDIA",
+"fam": "RTX 40",
+"vram": 8.0,
+"banda": 256
+},
+{
+"nome": "RTX 4070 portatile",
+"marca": "NVIDIA",
+"fam": "RTX 40",
+"vram": 8.0,
+"banda": 256
+},
+{
+"nome": "RTX 4080 portatile",
+"marca": "NVIDIA",
+"fam": "RTX 40",
+"vram": 12.0,
+"banda": 432
+},
+{
+"nome": "RTX 4090 portatile",
+"marca": "NVIDIA",
+"fam": "RTX 40",
+"vram": 16.0,
+"banda": 576
+},
+{
+"nome": "RTX 5050",
+"marca": "NVIDIA",
+"fam": "RTX 50",
+"vram": 8.0,
+"banda": 320
+},
+{
+"nome": "RTX 5060",
+"marca": "NVIDIA",
+"fam": "RTX 50",
+"vram": 8.0,
+"banda": 448
+},
+{
+"nome": "RTX 5060 Ti 8 GB",
+"marca": "NVIDIA",
+"fam": "RTX 50",
+"vram": 8.0,
+"banda": 448
+},
+{
+"nome": "RTX 5060 Ti 16 GB",
+"marca": "NVIDIA",
+"fam": "RTX 50",
+"vram": 16.0,
+"banda": 448
+},
+{
+"nome": "RTX 5070",
+"marca": "NVIDIA",
+"fam": "RTX 50",
+"vram": 12.0,
+"banda": 672
+},
+{
+"nome": "RTX 5070 Ti",
+"marca": "NVIDIA",
+"fam": "RTX 50",
+"vram": 16.0,
+"banda": 896
+},
+{
+"nome": "RTX 5080",
+"marca": "NVIDIA",
+"fam": "RTX 50",
+"vram": 16.0,
+"banda": 960
+},
+{
+"nome": "RTX 5090",
+"marca": "NVIDIA",
+"fam": "RTX 50",
+"vram": 32.0,
+"banda": 1790
+},
+{
+"nome": "RTX 5050 portatile",
+"marca": "NVIDIA",
+"fam": "RTX 50",
+"vram": 8.0,
+"banda": 384
+},
+{
+"nome": "RTX 5060 portatile",
+"marca": "NVIDIA",
+"fam": "RTX 50",
+"vram": 8.0,
+"banda": 384
+},
+{
+"nome": "RTX 5070 portatile",
+"marca": "NVIDIA",
+"fam": "RTX 50",
+"vram": 8.0,
+"banda": 384
+},
+{
+"nome": "RTX 5070 Ti portatile",
+"marca": "NVIDIA",
+"fam": "RTX 50",
+"vram": 12.0,
+"banda": 672
+},
+{
+"nome": "RTX 5080 portatile",
+"marca": "NVIDIA",
+"fam": "RTX 50",
+"vram": 16.0,
+"banda": 896
+},
+{
+"nome": "RTX 5090 portatile",
+"marca": "NVIDIA",
+"fam": "RTX 50",
+"vram": 24.0,
+"banda": 896
+},
+{
+"nome": "RX 6600",
+"marca": "AMD",
+"fam": "RX 6000",
+"vram": 8.0,
+"banda": 224
+},
+{
+"nome": "RX 6600 XT",
+"marca": "AMD",
+"fam": "RX 6000",
+"vram": 8.0,
+"banda": 256
+},
+{
+"nome": "RX 6650 XT",
+"marca": "AMD",
+"fam": "RX 6000",
+"vram": 8.0,
+"banda": 280
+},
+{
+"nome": "RX 6700 XT",
+"marca": "AMD",
+"fam": "RX 6000",
+"vram": 12.0,
+"banda": 384
+},
+{
+"nome": "RX 6750 XT",
+"marca": "AMD",
+"fam": "RX 6000",
+"vram": 12.0,
+"banda": 432
+},
+{
+"nome": "RX 6800",
+"marca": "AMD",
+"fam": "RX 6000",
+"vram": 16.0,
+"banda": 512
+},
+{
+"nome": "RX 6800 XT",
+"marca": "AMD",
+"fam": "RX 6000",
+"vram": 16.0,
+"banda": 512
+},
+{
+"nome": "RX 6900 XT",
+"marca": "AMD",
+"fam": "RX 6000",
+"vram": 16.0,
+"banda": 512
+},
+{
+"nome": "RX 6950 XT",
+"marca": "AMD",
+"fam": "RX 6000",
+"vram": 16.0,
+"banda": 576
+},
+{
+"nome": "RX 7600",
+"marca": "AMD",
+"fam": "RX 7000",
+"vram": 8.0,
+"banda": 288
+},
+{
+"nome": "RX 7600 XT",
+"marca": "AMD",
+"fam": "RX 7000",
+"vram": 16.0,
+"banda": 288
+},
+{
+"nome": "RX 7700 XT",
+"marca": "AMD",
+"fam": "RX 7000",
+"vram": 12.0,
+"banda": 432
+},
+{
+"nome": "RX 7800 XT",
+"marca": "AMD",
+"fam": "RX 7000",
+"vram": 16.0,
+"banda": 624
+},
+{
+"nome": "RX 7900 GRE",
+"marca": "AMD",
+"fam": "RX 7000",
+"vram": 16.0,
+"banda": 576
+},
+{
+"nome": "RX 7900 XT",
+"marca": "AMD",
+"fam": "RX 7000",
+"vram": 20.0,
+"banda": 800
+},
+{
+"nome": "RX 7900 XTX",
+"marca": "AMD",
+"fam": "RX 7000",
+"vram": 24.0,
+"banda": 960
+},
+{
+"nome": "RX 9060 XT 8 GB",
+"marca": "AMD",
+"fam": "RX 9000",
+"vram": 8.0,
+"banda": 322
+},
+{
+"nome": "RX 9060 XT 16 GB",
+"marca": "AMD",
+"fam": "RX 9000",
+"vram": 16.0,
+"banda": 322
+},
+{
+"nome": "RX 9070",
+"marca": "AMD",
+"fam": "RX 9000",
+"vram": 16.0,
+"banda": 645
+},
+{
+"nome": "RX 9070 XT",
+"marca": "AMD",
+"fam": "RX 9000",
+"vram": 16.0,
+"banda": 645
+},
+{
+"nome": "Arc A750",
+"marca": "Intel",
+"fam": "Arc",
+"vram": 8.0,
+"banda": 512
+},
+{
+"nome": "Arc A770",
+"marca": "Intel",
+"fam": "Arc",
+"vram": 16.0,
+"banda": 512
+},
+{
+"nome": "Arc B570",
+"marca": "Intel",
+"fam": "Arc",
+"vram": 10.0,
+"banda": 380
+},
+{
+"nome": "Arc B580",
+"marca": "Intel",
+"fam": "Arc",
+"vram": 12.0,
+"banda": 456
+}
+]
